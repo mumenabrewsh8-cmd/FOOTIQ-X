@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><title>FOOTIQ X | Game Modes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b12;--panel:#101722;--panel2:#172232;--gold:#d9b56b;--gold2:#f2d99a;--muted:#9aa7b8;--line:rgba(217,181,107,.22);--white:#f7f5ef;--green:#69d6a0;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#24334a 0%,#0b111c 35%,var(--bg) 70%);color:var(--white);font-family:Alexandria, sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{direction:ltr;font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}.topright{display:flex;align-items:center;gap:9px}.wallet,.btn{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#ffffff08;color:var(--white);font-size:11px}.wallet{color:var(--gold2)}.btn.gold{background:linear-gradient(135deg,#f0d99f,#bd9146);color:#17130c;border:0;font-weight:800}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:22px 0 35px}.sidebar,.panel,.mode{background:linear-gradient(145deg,#172232,#0e151f);border:1px solid #ffffff12;border-radius:14px}.sidebar{padding:17px;height:max-content;position:sticky;top:12px}.avatar{height:65px;width:65px;margin:auto auto 10px;border-radius:18px;background:#0c1420;border:1px solid var(--line);display:grid;place-items:center;font-size:29px}.player{text-align:center}.player h3{font-size:13px;margin:0 0 5px}.muted{font-size:10px;color:var(--muted)}.progress{height:6px;background:#293445;border-radius:9px;margin:14px 0 5px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98c43,#f2d99a)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 20px}.stat{padding:13px}.stat strong{display:block;color:var(--gold2);font-size:19px;margin:5px 0}.stat small{color:var(--muted);font-size:9px}.welcome{padding:19px 22px;background:linear-gradient(105deg,#d9b56b1c,#121c2a 60%,#1a2b41);border:1px solid var(--line);border-radius:14px;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:9px;letter-spacing:2px;direction:ltr}.welcome h1{font-size:21px;margin:8px 0}.welcome p{font-size:11px;color:#aeb9c7;margin:0;line-height:1.9}.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 11px}.section-head h2{font-size:15px;margin:0}.section-head small{font-size:9px;color:var(--muted)}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mode{padding:15px;min-height:132px;text-align:right;color:var(--white);transition:.2s}.mode:hover{border-color:#d9b56b88;transform:translateY(-2px)}.mode .ico{font-size:24px}.mode b{display:block;font-size:11px;margin:7px 0 4px}.mode small{font-size:9px;color:var(--muted);line-height:1.7;display:block}.tag{display:inline-block;margin-top:8px;color:var(--gold2);font-size:8px}
+.screen{display:none}.screen.active{display:block}.panel{padding:19px}.back{background:transparent;border:0;color:var(--gold2);font-size:11px;padding:0;margin-bottom:16px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.game-head h2{font-size:17px;margin:0}.pill{font-size:10px;border:1px solid var(--line);padding:7px 10px;border-radius:20px;color:var(--gold2)}.track{height:5px;background:#293445;border-radius:9px;margin:17px 0;overflow:hidden}.track i{display:block;height:100%;background:var(--gold);width:0;transition:.2s}.question{font-size:17px;line-height:1.9;margin:12px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{border:1px solid #ffffff18;background:#ffffff08;color:var(--white);padding:13px;border-radius:10px;text-align:right;font-size:11px;line-height:1.7}.answer:hover:not(:disabled){border-color:var(--gold)}.answer.correct{border-color:var(--green);background:#69d6a018}.answer.wrong{border-color:var(--red);background:#ff777718}.answer:disabled{cursor:default;opacity:1}.feedback{min-height:26px;margin-top:13px;font-size:11px;line-height:1.8}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:15px}.actions button{flex:1}.hint{color:var(--gold2);font-size:10px;min-height:18px;margin-top:9px}.result{text-align:center;padding:20px}.result .big{font-size:42px}.result h2{font-size:20px}.result p{color:var(--muted);font-size:11px;line-height:1.9}.result strong{color:var(--gold2)}.toast{position:fixed;bottom:17px;left:50%;transform:translate(-50%,15px);opacity:0;background:#172334;border:1px solid var(--line);padding:10px 15px;border-radius:9px;font-size:10px;transition:.2s;z-index:4}.toast.show{opacity:1;transform:translate(-50%,0)}footer{border-top:1px solid #ffffff12;padding:18px 0 28px;color:#778496;font-size:9px;display:flex;justify-content:space-between}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar-inner{display:flex;align-items:center;gap:12px}.avatar{margin:0;width:50px;height:50px}.player{text-align:right;flex:1}.modes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.stats{gap:5px}.stat{padding:9px}.stat strong{font-size:16px}.mode{padding:11px}.answers{grid-template-columns:1fr}.welcome h1{font-size:18px}footer{flex-direction:column;gap:6px}}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,7,12,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-backdrop.open{display:flex}
+.modal{width:min(440px,100%);background:linear-gradient(155deg,#172334,#0e151f);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h2{font-size:17px;margin:0}
+.modal-close{background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;padding:4px 8px}
+.modal-close:hover{color:var(--white)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:#0a111b;padding:4px;border-radius:10px;border:1px solid #ffffff12}
+.tab{background:transparent;border:0;color:var(--muted);padding:9px;border-radius:8px;font-size:11px;font-weight:600}
+.tab.active{background:linear-gradient(135deg,#f0d99f,#bd9146);color:#17130c;font-weight:800}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.field input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #ffffff22;background:#0a111b;color:var(--white);font:inherit;font-size:12px}
+.field input:focus{outline:none;border-color:var(--gold)}
+.auth-msg{min-height:18px;font-size:10px;margin:6px 0 10px;color:var(--red)}
+.auth-msg.ok{color:var(--green)}
+.profile-box{background:#0b121d;border:1px solid #ffffff12;border-radius:12px;padding:14px;margin-bottom:14px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.profile-cell{background:#121c2a;border-radius:9px;padding:10px;text-align:center}
+.profile-cell strong{display:block;color:var(--gold2);font-size:15px}
+.profile-cell small{color:var(--muted);font-size:9px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.zero-note{font-size:10px;color:var(--gold2);background:#d9b56b14;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:12px;line-height:1.7}
+
+.subtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;background:#0a111b;padding:5px;border-radius:11px;border:1px solid #ffffff12}
+.subtab{background:transparent;border:0;color:var(--muted);padding:9px 6px;border-radius:8px;font-size:10px;font-weight:700;transition:.15s}
+.subtab.active{background:linear-gradient(135deg,#f0d99f,#bd9146);color:#17130c;font-weight:800}
+.hero-profile{display:flex;align-items:center;gap:14px;padding:16px;background:linear-gradient(135deg,#19283d,#0d1522);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;flex-wrap:wrap}
+.avatar-lg{width:76px;height:76px;border-radius:20px;background:#0b1320;border:2px solid var(--line);display:grid;place-items:center;font-size:34px;position:relative;flex-shrink:0;transition:.2s}
+.emblem-badge{position:absolute;bottom:-6px;left:-6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;border:2px solid #0e151f;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.avatar-mini-badge{position:relative}
+.avatar-mini-badge .emblem-badge{width:22px;height:22px;font-size:10px;bottom:-4px;left:-4px;border-width:1.5px}
+.frame-none{border-color:var(--line)!important}
+.frame-bronze{border:3px solid #cd7f32!important;box-shadow:0 0 12px rgba(205,127,50,.4)}
+.frame-silver{border:3px solid #cbd5e1!important;box-shadow:0 0 14px rgba(203,213,225,.45)}
+.frame-gold{border:3px solid #f2d99a!important;box-shadow:0 0 18px rgba(242,217,154,.55)}
+.frame-neon{border:3px solid #38bdf8!important;box-shadow:0 0 18px rgba(56,189,248,.6)}
+.frame-fire{border:3px solid #fb7185!important;box-shadow:0 0 20px rgba(251,113,133,.65)}
+.frame-royal{border:3px solid #c084fc!important;box-shadow:0 0 22px rgba(192,132,252,.7)}
+.title-chip{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:99px;font-size:9px;font-weight:700;background:#d9b56b22;border:1px solid var(--line);color:var(--gold2)}
+.shop-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill-btn{border:1px solid #ffffff1c;background:#0b1320;color:var(--muted);padding:7px 11px;border-radius:99px;font-size:10px;font-weight:600}
+.pill-btn.active{border-color:var(--gold);color:var(--gold2);background:#d9b56b1c}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.shop-card{background:linear-gradient(155deg,#152131,#0d141f);border:1px solid #ffffff14;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.shop-card.equipped{border-color:var(--green);box-shadow:0 0 0 1px rgba(105,214,160,.25) inset}
+.shop-icon{width:54px;height:54px;margin:0 auto;border-radius:14px;background:#0a111b;border:1px solid #ffffff18;display:grid;place-items:center;font-size:26px}
+.shop-card b{font-size:11px;display:block}
+.shop-card small{font-size:9px;color:var(--muted);line-height:1.5;display:block}
+.price-tag{color:var(--gold2);font-size:11px;font-weight:800}
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-row input{flex:1;padding:11px 12px;border-radius:9px;border:1px solid #ffffff22;background:#0a111b;color:var(--white);font:inherit;font-size:12px}
+.list-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#0c1420;border:1px solid #ffffff14;border-radius:11px;margin-bottom:9px;flex-wrap:wrap}
+.list-card-info{display:flex;align-items:center;gap:10px;min-width:0}
+.list-card-info b{font-size:12px;display:block}
+.list-card-info small{font-size:9px;color:var(--muted);display:block}
+.ch-badge{font-size:9px;padding:4px 8px;border-radius:99px;font-weight:700}
+.ch-badge.win{background:#69d6a022;color:var(--green);border:1px solid #69d6a044}
+.ch-badge.lose{background:#ff777722;color:var(--red);border:1px solid #ff777744}
+.ch-badge.wait{background:#d9b56b22;color:var(--gold2);border:1px solid var(--line)}
+.quick-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.quick-btn{background:linear-gradient(145deg,#182638,#0f1824);border:1px solid var(--line);border-radius:11px;padding:11px 8px;color:var(--white);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.quick-btn:hover{border-color:var(--gold)}
+@media(max-width:480px){.subtabs{grid-template-columns:repeat(2,1fr)}.quick-bar{grid-template-columns:1fr 1fr 1fr}}
+
+.frame-ucl{border:3px solid #60a5fa!important;box-shadow:0 0 22px rgba(59,130,246,.75),0 0 10px rgba(242,217,154,.45) inset}
+.ut-card{width:64px;height:78px;margin:0 auto;border-radius:10px 10px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;border:1.5px solid rgba(242,217,154,.65);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.ut-card.gold{background:linear-gradient(155deg,#f4d98c 0%,#b88935 55%,#4b3610 100%);color:#17120a}
+.ut-card.icon{background:linear-gradient(155deg,#f8fafc 0%,#cbd5e1 48%,#64748b 100%);color:#0f172a;border-color:#fff}
+.ut-card.ucl{background:linear-gradient(155deg,#1e3a8a 0%,#0f172a 60%,#020617 100%);color:#f8fafc;border-color:#60a5fa}
+.ut-ovr{font-size:18px;font-weight:800;line-height:1}
+.ut-pos{font-size:8px;font-weight:800;opacity:.9;letter-spacing:.5px}
+.ut-flag{font-size:14px;line-height:1}
+.ut-tag{font-size:7px;font-weight:800;opacity:.9;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.club-shield{width:54px;height:60px;margin:0 auto;display:grid;place-items:center;position:relative}
+.club-shield svg{width:54px;height:60px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ucl-bracket{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.ucl-stage{background:#0b1322;border:1px solid #3b82f633;border-radius:11px;padding:10px 6px;text-align:center}
+.ucl-stage.current{border-color:#60a5fa;background:linear-gradient(160deg,#172e5c,#0b1322);box-shadow:0 0 14px rgba(59,130,246,.3)}
+.ucl-stage.won{border-color:var(--green);background:#69d6a018}
+.ucl-stage b{display:block;font-size:10px;color:var(--white);margin-bottom:4px}
+.ucl-stage small{font-size:9px;color:var(--muted)}
+.ucl-banner{background:linear-gradient(120deg,#0f2557,#1e3a8a 45%,#0b1224);border:1px solid #60a5fa66;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center}
+.ucl-banner h2{margin:4px 0;font-size:18px;color:#fff}
+.ucl-banner p{margin:0;font-size:11px;color:#bfdbfe;line-height:1.7}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand">FOOT<span>IQ</span> X</a><div class="topright"><div class="wallet">🪙 <b id="coinsTop">0</b></div><button class="btn gold" id="accountBtn" onclick="openAuthModal()">تسجيل / حساب</button></div></header>
+<div class="wrap layout">
+<aside class="sidebar"><div class="sidebar-inner"><div class="avatar avatar-mini-badge" id="sideAvatar" onclick="openProfilePage('profile')" style="cursor:pointer"><span id="sideAvatarIco">⚽</span><span class="emblem-badge" id="sideEmblem" style="display:none"></span></div><div class="player"><h3 id="playerName">لاعب FOOTIQ</h3><div class="muted" id="accountTag">وضع الضيف</div><div class="title-chip" id="sideTitle" style="display:none"></div><div class="muted">المستوى <b id="level">1</b> · <span id="rankTitle">مبتدئ</span></div></div></div><div class="progress"><i id="xpbar"></i></div><div class="muted" id="xptext">0 / 1,000 XP</div><div style="margin-top:17px;border-top:1px solid #ffffff12;padding-top:13px"><div class="muted">إجابات صحيحة</div><b id="correctTotal" style="color:var(--gold2);font-size:20px">0</b></div><button class="btn gold" style="width:100%;margin-top:14px" onclick="openProfilePage('shop')">🛍️ الحساب والمتجر</button><button class="btn" style="width:100%;margin-top:8px" onclick="openAuthModal()">إدارة الدخول</button><button class="btn" style="width:100%;margin-top:8px" onclick="resetLocal()">تصفير الرصيد والتقدم</button></aside>
+<main>
+<section id="home" class="screen active">
+<div class="welcome"><div class="eyebrow">THE EXPERT FOOTBALL QUESTION BANK</div><h1>أهلاً بك في ساحة FOOTIQ X</h1><p>اختبر ذاكرتك الكروية، اجمع العملات، وارفع مستواك. اختر نمط اللعب وابدأ التحدي!</p></div>
+<div class="stats"><div class="panel stat">🪙<strong id="coinsStat">0</strong><small>رصيد العملات</small></div><div class="panel stat">⭐<strong id="xpStat">0</strong><small>نقاط الخبرة</small></div><div class="panel stat">🎯<strong id="playedStat">0</strong><small>جولات مكتملة</small></div></div>
+<div class="quick-bar">
+<button class="quick-btn" onclick="openProfilePage('profile')">👤 حسابي</button>
+<button class="quick-btn" onclick="openProfilePage('shop')">🛍️ المتجر</button>
+<button class="quick-btn" onclick="openProfilePage('search')">⚔️ تحدّي لاعب</button>
+</div><div class="section-head"><h2>أنماط اللعب</h2><small id="bankTotalLabel">بنك ضخم: تاريخ، تكتيك، قوانين، بطولات ونجوم</small></div>
+<div class="modes">
+<button class="mode" onclick="startMode('knowledge')"><span class="ico">🧠</span><b>اختبار المعرفة</b><small>أسئلة متنوعة من عالم كرة القدم.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="startMode('player')"><span class="ico">🔍</span><b>من اللاعب؟</b><small>خمّن اللاعب من خمس تلميحات.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="startMode('truefalse')"><span class="ico">⚖️</span><b>صح أم خطأ</b><small>اختبر سرعة ودقة معلوماتك.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="startMode('records')"><span class="ico">📊</span><b>أرقام وحقائق</b><small>أصحاب الأرقام والإنجازات القياسية.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="startMode('speed')"><span class="ico">⚡</span><b>تحدي السرعة</b><small>عشرة أسئلة في 45 ثانية.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="openProfilePage('challenges')"><span class="ico">⚔️</span><b>تحدي الأصدقاء</b><small>ابحث عن حسابات وتحدَّهم مباشرة.</small><span class="tag">قابل للعب الآن</span></button>
+<button class="mode" onclick="coming('خبير التحكيم')"><span class="ico">🧑‍⚖️</span><b>خبير التحكيم</b><small>حلّل الحالات واتخذ القرار.</small><span class="tag">المرحلة القادمة · يحتاج لقطات</span></button>
+<button class="mode" onclick="coming('اكشف الصورة')"><span class="ico">🖼️</span><b>اكشف الصورة</b><small>اكشف أجزاء الصورة وخمّن اللاعب.</small><span class="tag">المرحلة القادمة · يحتاج صوراً</span></button>
+<button class="mode" onclick="openUCL()" style="border-color:#3b82f655;background:linear-gradient(145deg,#13264c,#0c1424)"><span class="ico">🏆</span><b>دوري أبطال أوروبا</b><small>بطولة إقصائية من دور الـ16 حتى النهائي.</small><span class="tag" style="color:#93c5fd">قابل للعب الآن</span></button>
+</div></section>
+<section id="game" class="screen panel"><button class="back" onclick="goHome()">← العودة لأنماط اللعب</button><div class="game-head"><h2 id="modeTitle">اختبار المعرفة</h2><span class="pill" id="counter">1 / 10</span></div><div class="track"><i id="trackbar"></i></div><div class="muted" id="category">معلومات كروية</div><div class="question" id="question">السؤال يظهر هنا</div><div class="answers" id="answers"></div><div class="hint" id="hint"></div><div class="feedback" id="feedback"></div><div class="actions"><button class="btn" id="hintBtn" onclick="showHint()">💡 تلميح</button><button class="btn gold" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button></div></section>
+<section id="result" class="screen panel result"><div class="big">🏆</div><h2>انتهى التحدي!</h2><p id="resultText"></p><p>المكافأة: <strong id="rewardText">0 عملة</strong></p><button class="btn gold" onclick="goHome()">العودة لأنماط اللعب</button></section>
+<section id="profileScreen" class="screen panel">
+  <button class="back" onclick="goHome()">← العودة لأنماط اللعب</button>
+  <div class="hero-profile">
+    <div class="avatar-lg" id="profHeroAvatar"><span id="profHeroIco">⚽</span><span class="emblem-badge" id="profHeroEmblem" style="display:none"></span></div>
+    <div style="flex:1;min-width:160px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <b id="pageProfName" style="font-size:17px">لاعب FOOTIQ</b>
+        <span class="pill" id="pageProfCoins">🪙 0</span>
+      </div>
+      <div class="muted" id="pageProfUser" style="margin-top:3px">وضع الضيف</div>
+      <span class="title-chip" id="pageProfTitle" style="display:none"></span>
+    </div>
+  </div>
+
+  <div class="subtabs">
+    <button class="subtab active" id="stProfile" onclick="switchProfileTab('profile')">👤 حسابي</button>
+    <button class="subtab" id="stShop" onclick="switchProfileTab('shop')">🛍️ المتجر</button>
+    <button class="subtab" id="stSearch" onclick="switchProfileTab('search')">🔍 البحث</button>
+    <button class="subtab" id="stChallenges" onclick="switchProfileTab('challenges')">⚔️ التحديات</button>
+  </div>
+
+  <div id="paneProfile">
+    <div class="profile-grid" style="margin-bottom:14px">
+      <div class="profile-cell"><strong id="pgLevel">1</strong><small id="pgRank">مبتدئ</small></div>
+      <div class="profile-cell"><strong id="pgXp">0</strong><small>نقاط الخبرة XP</small></div>
+      <div class="profile-cell"><strong id="pgCorrect">0</strong><small>إجابات صحيحة</small></div>
+      <div class="profile-cell"><strong id="pgPlayed">0</strong><small>جولات مكتملة</small></div>
+    </div>
+    <h3 style="font-size:13px;margin:12px 0 8px">مقتنياتي المجهزة والمملوكة</h3>
+    <div id="inventoryGrid" class="shop-grid"></div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn" onclick="openAuthModal()">إدارة الدخول / التسجيل</button>
+      <button class="btn gold" onclick="switchProfileTab('shop')">الذهاب للمتجر</button>
+    </div>
+  </div>
+
+  <div id="paneShop" style="display:none">
+    <div class="shop-filter">
+      <button class="pill-btn active" data-cat="all" onclick="filterShop('all',this)">الكل</button>
+      <button class="pill-btn" data-cat="avatar" onclick="filterShop('avatar',this)">لاعبون وشخصيات</button>
+      <button class="pill-btn" data-cat="emblem" onclick="filterShop('emblem',this)">شعارات أندية</button>
+      <button class="pill-btn" data-cat="frame" onclick="filterShop('frame',this)">إطارات</button>
+      <button class="pill-btn" data-cat="title" onclick="filterShop('title',this)">ألقاب</button>
+    </div>
+    <div id="shopGrid" class="shop-grid"></div>
+  </div>
+
+  <div id="paneSearch" style="display:none">
+    <div class="search-row">
+      <input id="searchPlayerInput" placeholder="ابحث باسم المستخدم (@username) أو الاسم..." onkeydown="if(event.key==='Enter')searchPlayers()">
+      <button class="btn gold" onclick="searchPlayers()">بحث</button>
+    </div>
+    <div class="muted" id="searchStatus" style="margin-bottom:10px">ابحث عن أي لاعب مسجّل سحابياً لعرض حسابه وتحديه في جولة من 10 أسئلة.</div>
+    <div id="searchResults"></div>
+  </div>
+
+  <div id="paneChallenges" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <h3 style="font-size:13px;margin:0">التحديات الواردة والصادرة</h3>
+      <button class="btn" onclick="loadChallenges()">🔄 تحديث</button>
+    </div>
+    <div class="muted" id="challengeStatus" style="margin-bottom:10px"></div>
+    <div id="challengesList"></div>
+  </div>
+</section>
+<section id="uclScreen" class="screen panel">
+  <button class="back" onclick="goHome()">← العودة لأنماط اللعب</button>
+  <div class="ucl-banner">
+    <div style="font-size:36px">🏆</div>
+    <h2>دوري أبطال أوروبا — FOOTIQ X</h2>
+    <p>فُز بـ 4 مباريات إقصائية متتالية (5 أسئلة في كل مباراة) لتحصد كأس ذات الأذنين ومكافأة <b>+300 عملة و+250 XP</b>!</p>
+    <div class="muted" id="uclTitlesLabel" style="margin-top:6px;color:#fde68a">ألقابك في دوري الأبطال: 0</div>
+  </div>
+  <div class="ucl-bracket" id="uclBracket"></div>
+  <div id="uclMatchBox" class="list-card" style="justify-content:center;text-align:center;flex-direction:column;padding:18px">
+    <b id="uclNextTitle" style="font-size:15px">المباراة القادمة: دور الـ 16</b>
+    <small id="uclNextOpp" style="color:#bfdbfe;font-size:11px;margin:4px 0 12px">ضد: إنتر ميلان</small>
+    <div class="actions" style="width:100%;max-width:340px;margin:0 auto">
+      <button class="btn gold" id="uclPlayBtn" onclick="startUCLMatch()">▶ ابدأ المباراة</button>
+      <button class="btn" onclick="resetUCL()">↺ بطولة جديدة</button>
+    </div>
+  </div>
+</section>
+</main></div>
+<footer class="wrap"><span>FOOTIQ X — THINK FOOTBALL. PLAY TO WIN.</span><span>MEGA EXPERT BANK / BUILD 08 · UCL & LEGENDS</span></footer><div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="authModal" onclick="if(event.target===this)closeAuthModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-head">
+      <h2 id="authModalTitle">حساب FOOTIQ X السحابي</h2>
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="إغلاق">×</button>
+    </div>
+
+    <div id="authGuestView">
+      <div class="tabs">
+        <button class="tab active" id="tabRegister" onclick="switchAuthTab('register')">إنشاء حساب جديد</button>
+        <button class="tab" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+      </div>
+
+      <div id="registerForm">
+        <div class="zero-note">حساب سحابي حقيقي محفوظ في <b>Supabase</b> — يبدأ كل حساب جديد تلقائياً بـ <b>0 عملة</b>، <b>0 XP</b>، <b>0 إجابات</b>، و<b>0 جولات</b>.</div>
+        <div class="field"><label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
+        <div class="field"><label for="regUser">اسم المستخدم (فريد، بدون مسافات، 3 أحرف على الأقل)</label><input id="regUser" placeholder="مثال: ahmad_7" autocomplete="username"></div>
+        <div class="field"><label for="regName">الاسم الظاهر في اللعبة (اختياري)</label><input id="regName" placeholder="مثال: أحمد"></div>
+        <div class="field"><label for="regPass">كلمة المرور (6 أحرف على الأقل)</label><input id="regPass" type="password" placeholder="••••••" autocomplete="new-password" onkeydown="if(event.key==='Enter')createAccount()"></div>
+        <div class="auth-msg" id="regMsg"></div>
+        <button class="btn gold" id="regSubmitBtn" style="width:100%" onclick="createAccount()">إنشاء حساب سحابي والبدء من الصفر</button>
+      </div>
+
+      <div id="loginForm" style="display:none">
+        <div class="field"><label for="logEmail">البريد الإلكتروني</label><input id="logEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
+        <div class="field"><label for="logPass">كلمة المرور</label><input id="logPass" type="password" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAccount()"></div>
+        <div class="auth-msg" id="logMsg"></div>
+        <button class="btn gold" id="logSubmitBtn" style="width:100%" onclick="loginAccount()">دخول إلى الحساب السحابي</button>
+      </div>
+      <div class="muted" style="margin-top:12px;line-height:1.7">يُحفظ تقدمك تلقائياً في السحابة ويتزامن بين الهاتف والكمبيوتر. يمكنك أيضاً اللعب كضيف بدون حساب.</div>
+    </div>
+
+    <div id="authProfileView" style="display:none">
+      <div class="profile-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div>
+            <b id="profName" style="font-size:15px">لاعب</b>
+            <div class="muted" id="profUser" style="direction:ltr;text-align:right">@user</div>
+            <div class="muted" id="profEmail" style="direction:ltr;text-align:right;font-size:9px"></div>
+          </div>
+          <span class="pill" id="profLevel">المستوى 1</span>
+        </div>
+        <div class="muted" id="syncBadge" style="margin-top:8px;color:var(--green)">☁️ متزامن سحابياً</div>
+        <div class="profile-grid">
+          <div class="profile-cell"><strong id="profCoins">0</strong><small>العملات</small></div>
+          <div class="profile-cell"><strong id="profXp">0</strong><small>نقاط الخبرة XP</small></div>
+          <div class="profile-cell"><strong id="profCorrect">0</strong><small>إجابات صحيحة</small></div>
+          <div class="profile-cell"><strong id="profPlayed">0</strong><small>جولات مكتملة</small></div>
+        </div>
+      </div>
+      <div class="stack">
+        <button class="btn" onclick="pullFromCloud()">🔄 تحديث البيانات من السحابة</button>
+        <button class="btn" onclick="editName()">تعديل الاسم الظاهر</button>
+        <button class="btn" onclick="resetLocal()">تصفير موارد ونقاط هذا الحساب</button>
+        <button class="btn gold" onclick="logoutAccount()">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const BANK={
+knowledge:[
+["أي منتخب فاز بكأس العالم 2022؟", ["الأرجنتين", "فرنسا", "كرواتيا", "المغرب"], 0, "نهائي البطولة حُسم بركلات الترجيح."],
+["ما النادي الذي يُلقب بالسيدة العجوز؟", ["ميلان", "يوفنتوس", "إنتر", "روما"], 1, "نادٍ إيطالي من مدينة تورينو."],
+["في أي دولة يقع ملعب أنفيلد؟", ["إسبانيا", "ألمانيا", "إنجلترا", "إيطاليا"], 2, "هو ملعب نادي ليفربول."],
+["كم لاعباً من كل فريق يبدأ المباراة داخل الملعب؟", ["9", "10", "11", "12"], 2, "حارس المرمى محسوب ضمن العدد."],
+["ما المنتخب الأكثر تتويجاً بكأس العالم للرجال حتى 2022؟", ["ألمانيا", "إيطاليا", "الأرجنتين", "البرازيل"], 3, "لديه خمسة ألقاب."],
+["أي نادٍ يُعرف بلقب البلوز في إنجلترا؟", ["تشيلسي", "أرسنال", "إيفرتون", "توتنهام"], 0, "يلعب مبارياته على ملعب ستامفورد بريدج."],
+["ما اسم البطولة الأوروبية الأهم للأندية؟", ["الدوري الأوروبي", "دوري أبطال أوروبا", "دوري المؤتمر", "السوبر الأوروبي"], 1, "تُعرف اختصاراً بـ UCL."],
+["أي مركز يرتدي غالباً القميص رقم 1؟", ["قلب الدفاع", "المهاجم", "حارس المرمى", "الجناح"], 2, "هو اللاعب الوحيد الذي يسمح له بلمس الكرة بيده داخل منطقته."],
+["ما النادي الإسباني الذي ملعبه سانتياغو برنابيو؟", ["برشلونة", "ريال مدريد", "إشبيلية", "فالنسيا"], 1, "يلعب في العاصمة مدريد."],
+["ما لون البطاقة التي تعني الطرد؟", ["الصفراء", "الخضراء", "البيضاء", "الحمراء"], 3, "تعني مغادرة اللاعب أرض الملعب."]
+],
+records:[
+["من اللاعب الذي فاز بالكرة الذهبية لعام 2023؟", ["ليونيل ميسي", "إيرلينغ هالاند", "كيليان مبابي", "كيفن دي بروين"], 0, "الجائزة جاءت بعد فوزه بكأس العالم 2022."],
+["أي منتخب فاز بيورو 2024؟", ["إنجلترا", "إسبانيا", "فرنسا", "ألمانيا"], 1, "حقق اللقب للمرة الرابعة."],
+["من صاحب الرقم القياسي في عدد أهداف كأس العالم للرجال؟", ["بيليه", "ميروسلاف كلوزه", "رونالدو نازاريو", "ليونيل ميسي"], 1, "سجل 16 هدفاً في نسخ البطولة."],
+["أي نادٍ حقق دوري أبطال أوروبا 2023؟", ["مانشستر سيتي", "ريال مدريد", "إنتر", "بايرن ميونخ"], 0, "فاز على إنتر في النهائي."],
+["من فاز بكأس العالم 2018؟", ["كرواتيا", "فرنسا", "بلجيكا", "البرازيل"], 1, "تغلب في النهائي على كرواتيا."]
+],
+truefalse:[
+["البرازيل استضافت كأس العالم 2014.", true, "البطولة أقيمت في البرازيل."],
+["مباراة كرة القدم القياسية تتكون من ثلاثة أشواط.", false, "الوقت الأصلي شوطان."],
+["يوفنتوس نادٍ إيطالي.", true, "يلعب في الدوري الإيطالي."],
+["كأس العالم 2022 أقيم في قطر.", true, "كانت أول نسخة تقام في دولة عربية."],
+["ملعب كامب نو هو ملعب ريال مدريد.", false, "هو الملعب التاريخي لبرشلونة."]
+],
+player:[
+["ليونيل ميسي", ["بدأ مسيرته الاحترافية مع نادٍ كتالوني.", "انتقل إلى باريس عام 2021.", "فاز بكأس العالم 2022.", "اشتهر بالقميص رقم 10.", "يحمل لقب البرغوث."], "الأرجنتين"],
+["كريستيانو رونالدو", ["لعب في مانشستر يونايتد وريال مدريد ويوفنتوس.", "بدأ مسيرته الأوروبية الكبيرة في البرتغال.", "فاز ببطولة أمم أوروبا 2016.", "اشتهر بالرقم 7.", "لقبه CR7."], "البرتغال"],
+["محمد صلاح", ["لعب في بازل وتشيلسي وروما.", "تألق في الدوري الإنجليزي مع ليفربول.", "فاز بدوري أبطال أوروبا 2019.", "يلعب مع منتخب مصر.", "لقبه الملك المصري."], "مصر"],
+["كيليان مبابي", ["تألق مبكراً مع موناكو.", "فاز بكأس العالم 2018.", "انتقل إلى ريال مدريد في 2024.", "يلعب مهاجماً.", "فرنسي سريع جداً."], "فرنسا"],
+["لوكا مودريتش", ["لعب لتوتنهام قبل ريال مدريد.", "فاز بالكرة الذهبية 2018.", "قائد منتخب كرواتيا.", "يشتهر بالتمرير والتحكم.", "يحمل الرقم 10 مع كرواتيا."], "كرواتيا"]
+],
+expertKnowledge:[
+["أي منتخب أقصى البرازيل من ربع نهائي مونديال 2006؟", ["فرنسا", "إيطاليا", "ألمانيا", "البرتغال"], 0, "زين الدين زيدان قاد فرنسا في تلك المواجهة."],
+["من سجل هدف إسبانيا الوحيد في نهائي كأس العالم 2010؟", ["دافيد فيا", "أندريس إنييستا", "تشافي", "فرناندو توريس"], 1, "الهدف جاء في الوقت الإضافي."],
+["أي فريق واجه ليفربول في نهائي دوري الأبطال 2005؟", ["ميلان", "يوفنتوس", "تشيلسي", "بايرن ميونخ"], 0, "النهائي شهد عودة تاريخية في الشوط الثاني."],
+["من كان مدرب برشلونة عند تحقيق السداسية في 2009؟", ["لويس إنريكي", "بيب غوارديولا", "فرانك ريكارد", "تيتو فيلانوفا"], 1, "كانت أول سنة له مع الفريق الأول."],
+["أي نادٍ فاز بأول نسخة من كأس أوروبا عام 1956؟", ["ريال مدريد", "ميلان", "بنفيكا", "ريمس"], 0, "بدأ سلسلة ألقابه الأوروبية في باريس."],
+["ما المنتخب الذي خسر نهائي يورو 2004 أمام اليونان؟", ["البرتغال", "التشيك", "فرنسا", "هولندا"], 0, "كانت البرتغال الدولة المستضيفة."],
+["أي نادٍ إنجليزي حقق الثلاثية المحلية عام 1999؟", ["أرسنال", "مانشستر يونايتد", "ليفربول", "تشيلسي"], 1, "حقق الدوري والكأس ودوري الأبطال."],
+["من سجل هدف الفوز لألمانيا في نهائي مونديال 2014؟", ["توماس مولر", "ماريو غوتزه", "مسعود أوزيل", "ميروسلاف كلوزه"], 1, "دخل بديلاً وسجل في الوقت الإضافي."],
+["أي منتخب فاز بكوبا أمريكا 2021؟", ["البرازيل", "الأرجنتين", "أوروغواي", "تشيلي"], 1, "حسم اللقب في ماراكانا."],
+["أي فريق فاز بالدوري الإنجليزي موسم 2015-16؟", ["توتنهام", "ليستر سيتي", "أرسنال", "مانشستر سيتي"], 1, "حقق اللقب في واحدة من أكبر مفاجآت المسابقة."],
+["من واجه ريال مدريد في نهائي دوري الأبطال 2014؟", ["أتلتيكو مدريد", "بايرن ميونخ", "بوروسيا دورتموند", "يوفنتوس"], 0, "كان النهائي بين فريقين من العاصمة الإسبانية."],
+["أي منتخب أقصى إيطاليا من مونديال 2002؟", ["كوريا الجنوبية", "اليابان", "السنغال", "تركيا"], 0, "المباراة حُسمت بالهدف الذهبي."],
+["في أي نادٍ بدأ زلاتان إبراهيموفيتش مسيرته الاحترافية؟", ["أياكس", "مالمو", "يوفنتوس", "باريس سان جيرمان"], 1, "النادي يقع في السويد."],
+["من فاز بكأس أمم أفريقيا 2019؟", ["السنغال", "الجزائر", "مصر", "نيجيريا"], 1, "سجل بغداد بونجاح هدف النهائي."],
+["أي فريق أخرج برشلونة من دوري الأبطال 2018-19؟", ["ليفربول", "روما", "يوفنتوس", "مانشستر يونايتد"], 0, "حسم التأهل برباعية في أنفيلد."],
+["من كان خصم الأرجنتين في نهائي مونديال 1990؟", ["البرازيل", "ألمانيا الغربية", "إيطاليا", "هولندا"], 1, "أعيد النهائي بين المنتخبين في 1986 و1990."],
+["أي نادٍ فاز بالدوري الإيطالي موسم 2022-23؟", ["إنتر", "نابولي", "ميلان", "يوفنتوس"], 1, "أنهى انتظاراً طويلاً للقب الدوري."],
+["من أقصى مانشستر سيتي من دوري الأبطال 2019-20؟", ["ليون", "بايرن ميونخ", "ريال مدريد", "باريس سان جيرمان"], 0, "الفريق الفرنسي فاز بمباراة واحدة في ربع النهائي."],
+["أي منتخب فاز بكأس العالم للسيدات 2023؟", ["إنجلترا", "إسبانيا", "السويد", "أستراليا"], 1, "تغلب في النهائي على إنجلترا."],
+["أي نادٍ فاز بالدوري الألماني 11 موسماً متتالياً حتى 2022-23؟", ["بوروسيا دورتموند", "بايرن ميونخ", "باير ليفركوزن", "لايبزيغ"], 1, "انتهت سلسلته في الموسم التالي."],
+["من سجل هدف تشيلسي في نهائي دوري الأبطال 2012؟", ["ديدييه دروغبا", "فرانك لامبارد", "خوان ماتا", "راميريز"], 0, "أدرك التعادل بضربة رأس."],
+["أي منتخب خسر نهائي كأس العالم 1978؟", ["ألمانيا الغربية", "هولندا", "البرازيل", "إيطاليا"], 1, "خسر النهائي أمام البلد المضيف."],
+["ما النادي الذي يُعرف بلقب النسور في البرتغال؟", ["بورتو", "سبورتينغ", "بنفيكا", "براغا"], 2, "شعاره يتضمن نسرًا."],
+["من فاز بكأس الاتحاد الإنجليزي 2013؟", ["ويغان أتلتيك", "مانشستر سيتي", "تشيلسي", "أرسنال"], 0, "فاز على مانشستر سيتي بهدف متأخر."],
+["أي منتخب فاز بأول بطولة أمم أوروبية عام 1960؟", ["الاتحاد السوفيتي", "يوغوسلافيا", "إسبانيا", "فرنسا"], 0, "الحارس ليف ياشين كان ضمن صفوفه."],
+["من كان خصم ليفربول في نهائي دوري الأبطال 2018؟", ["ريال مدريد", "برشلونة", "بايرن ميونخ", "أتلتيكو مدريد"], 0, "أقيم النهائي في كييف."],
+["أي فريق حقق الدوري الفرنسي موسم 2016-17؟", ["باريس سان جيرمان", "موناكو", "ليون", "مارسيليا"], 1, "ضم حينها كيليان مبابي الشاب."],
+["من فاز بكأس العالم 1998؟", ["البرازيل", "فرنسا", "كرواتيا", "هولندا"], 1, "استضاف البطولة وحقق لقبه الأول."],
+["أي نادٍ فاز بدوري الأبطال 2020-21؟", ["مانشستر سيتي", "تشيلسي", "ريال مدريد", "باريس سان جيرمان"], 1, "سجل كاي هافيرتز هدف النهائي."],
+["أي منتخب أقصى البرتغال من يورو 2016؟", ["فرنسا", "ويلز", "لم يُقصَ؛ توّج بالبطولة", "ألمانيا"], 2, "فاز بالنهائي على فرنسا بعد وقت إضافي."]
+],
+expertRecords:[
+["من اللاعب الذي نال الكرة الذهبية عام 2006؟", ["فابيو كانافارو", "زين الدين زيدان", "رونالدينيو", "جانلويجي بوفون"], 0, "قاد إيطاليا للفوز بكأس العالم."],
+["من صاحب الرقم القياسي لأهداف نسخة واحدة من كأس العالم؟", ["جوست فونتين", "جيرد مولر", "رونالدو", "بيليه"], 0, "سجل 13 هدفاً في نسخة 1958."],
+["من أول لاعب أفريقي فاز بالكرة الذهبية؟", ["صامويل إيتو", "جورج ويا", "ديدييه دروغبا", "يايا توريه"], 1, "نال الجائزة عام 1995."],
+["أي حارس فاز بالكرة الذهبية؟", ["إيكر كاسياس", "جانلويجي بوفون", "ليف ياشين", "مانويل نوير"], 2, "الوحيد الذي حققها حتى الآن."],
+["من الهداف التاريخي لمنتخب البرتغال؟", ["لويس فيغو", "أوزيبيو", "كريستيانو رونالدو", "باوليتا"], 2, "تجاوز حاجز 100 هدف دولي."],
+["من اللاعب الذي فاز بالكرة الذهبية 1995؟", ["جورج ويا", "رونالدو", "ريفالدو", "لويس فيغو"], 0, "كان أول لاعب أفريقي يحققها."],
+["من الهداف التاريخي لكأس أمم أفريقيا؟", ["ديدييه دروغبا", "صامويل إيتو", "حسام حسن", "رشيدي ياكيني"], 1, "سجل 18 هدفاً في البطولة."],
+["أي لاعب سجل أسرع هدف في تاريخ نهائيات كأس العالم؟", ["هاكان شوكور", "كلينت ديمبسي", "برايان روبسون", "فاهيد خليلودزيتش"], 0, "سجل بعد نحو 11 ثانية في 2002."],
+["من أكثر لاعب مشاركة في مباريات كأس العالم للرجال؟", ["ميروسلاف كلوزه", "ليونيل ميسي", "لوثار ماتيوس", "باولو مالديني"], 1, "وصل إلى 26 مباراة في البطولة."],
+["من الهداف التاريخي لدوري أبطال أوروبا حتى نهاية موسم 2023-24؟", ["ليونيل ميسي", "كريستيانو رونالدو", "روبرت ليفاندوفسكي", "كريم بنزيما"], 1, "يتصدر القائمة بفارق واضح."],
+["من فاز بجائزة أفضل لاعب في كأس العالم 2014؟", ["ليونيل ميسي", "توماس مولر", "مانويل نوير", "خاميس رودريغيز"], 0, "حصل على الكرة الذهبية للبطولة."],
+["من سجل أكبر عدد من الأهداف في موسم واحد بالدوري الإنجليزي الممتاز بنظام 38 مباراة؟", ["محمد صلاح", "إيرلينغ هالاند", "آلان شيرر", "هاري كين"], 1, "سجل 36 هدفاً في موسم 2022-23."],
+["من اللاعب الذي حقق ثلاث كرات ذهبية متتالية بين 2009 و2011؟", ["كريستيانو رونالدو", "ليونيل ميسي", "تشافي", "أندريس إنييستا"], 1, "أكمل أربع جوائز متتالية بين 2009 و2012."],
+["أي نادٍ يملك أكبر عدد من ألقاب دوري أبطال أوروبا حتى 2024؟", ["ميلان", "بايرن ميونخ", "ريال مدريد", "ليفربول"], 2, "تجاوز حاجز 14 لقباً."],
+["من صاحب الرقم القياسي في عدد مباريات دوري أبطال أوروبا؟", ["إيكر كاسياس", "كريستيانو رونالدو", "ليونيل ميسي", "تشافي"], 1, "يتصدر قائمة المشاركات التاريخية."],
+["من سجل هدف الفوز في نهائي كأس العالم 2010؟", ["دافيد فيا", "أندريس إنييستا", "تشابي ألونسو", "فرناندو يورينتي"], 1, "سجل في الدقيقة 116."],
+["من فاز بالحذاء الذهبي في مونديال 2022؟", ["ليونيل ميسي", "كيليان مبابي", "أوليفييه جيرو", "جوليان ألفاريز"], 1, "سجل ثمانية أهداف."],
+["من كان هداف كأس العالم 2014؟", ["توماس مولر", "خاميس رودريغيز", "ليونيل ميسي", "نيمار"], 1, "سجل ستة أهداف."],
+["من اللاعب الذي سجل هاتريك في نهائي كأس العالم 2022؟", ["ليونيل ميسي", "كيليان مبابي", "أنخيل دي ماريا", "أوليفييه جيرو"], 1, "سجل ثلاثة أهداف لفرنسا."],
+["من أكثر مدرب تتويجاً بدوري أبطال أوروبا حتى 2024؟", ["بيب غوارديولا", "كارلو أنشيلوتي", "زين الدين زيدان", "بوب بيزلي"], 1, "حقق اللقب خمس مرات."],
+["من فاز بالكرة الذهبية عام 2018؟", ["كريستيانو رونالدو", "لوكا مودريتش", "أنطوان غريزمان", "محمد صلاح"], 1, "أنهى هيمنة ميسي ورونالدو على الجائزة."],
+["من الهداف التاريخي للدوري الإنجليزي الممتاز؟", ["واين روني", "آلان شيرر", "هاري كين", "أندي كول"], 1, "سجل 260 هدفاً."],
+["من اللاعب الذي فاز بالحذاء الذهبي الأوروبي 2013-14؟", ["لويس سواريز وكريستيانو رونالدو", "ليونيل ميسي", "دييغو كوستا", "زلاتان إبراهيموفيتش"], 0, "تقاسما الجائزة بعد تسجيل 31 هدفاً لكل منهما."],
+["من صاحب أكبر عدد من الأهداف الدولية للرجال حتى 2024؟", ["ليونيل ميسي", "علي دائي", "كريستيانو رونالدو", "سونيل تشيتري"], 2, "تجاوز حاجز 130 هدفاً دولياً."],
+["من فاز بجائزة أفضل لاعب في يورو 2020؟", ["جورجينيو", "ليوناردو بونوتشي", "جانلويجي دوناروما", "فيديريكو كييزا"], 2, "حارس إيطاليا تألق في ركلات الترجيح."],
+["من سجل هدف الفوز لمانشستر يونايتد في نهائي دوري الأبطال 1999؟", ["دوايت يورك", "أولي غونار سولشاير", "تيدي شيرينغهام", "ديفيد بيكهام"], 1, "سجل في الوقت بدل الضائع."],
+["من اللاعب الذي نال الكرة الذهبية عام 2001؟", ["مايكل أوين", "راؤول", "لويس فيغو", "ريفالدو"], 0, "كان مهاجم ليفربول ومنتخب إنجلترا."],
+["من سجل هدف إسبانيا في نهائي يورو 2008؟", ["دافيد فيا", "فرناندو توريس", "تشافي", "سيسك فابريغاس"], 1, "تغلبت إسبانيا على ألمانيا بهدف وحيد."],
+["من صاحب الرقم القياسي في عدد ألقاب كأس العالم كلاعب؟", ["مارادونا", "بيليه", "كافو", "رونالدو"], 1, "فاز بثلاث نسخ مع البرازيل."],
+["من فاز بجائزة أفضل لاعب في كأس العالم 2018؟", ["أنطوان غريزمان", "لوكا مودريتش", "إيدين هازارد", "كيليان مبابي"], 1, "قاد كرواتيا إلى النهائي."]
+],
+expertTrueFalse:[
+["أول نسخة من كأس العالم أقيمت في الأوروغواي عام 1930.", true, "الأوروغواي استضافت النسخة الأولى وتوجت بها."],
+["ريال مدريد فاز بأول خمس نسخ من كأس أوروبا.", true, "حقق الألقاب من 1956 إلى 1960."],
+["المنتخب الهولندي فاز بكأس العالم للرجال.", false, "وصل إلى النهائي ثلاث مرات دون التتويج."],
+["يوفنتوس أول نادٍ إيطالي فاز بدوري أبطال أوروبا.", false, "ميلان سبق يوفنتوس أوروبياً."],
+["نهائي كأس العالم 1994 حُسم بركلات الترجيح.", true, "البرازيل تفوقت على إيطاليا."],
+["أرسنال أكمل موسم الدوري الإنجليزي 2003-04 دون هزيمة.", true, "فريق المدفعجية عُرف بلقب اللاهزيمون."],
+["ألمانيا الغربية فازت بكأس العالم 1954.", true, "هزمت المجر في نهائي معجزة برن."],
+["ليونيل ميسي فاز بكأس العالم قبل 2022.", false, "توج للمرة الأولى في قطر 2022."],
+["إنتر ميلان حقق الثلاثية التاريخية في موسم 2009-10.", true, "تحت قيادة جوزيه مورينيو."],
+["مانشستر سيتي فاز بدوري أبطال أوروبا قبل 2023.", false, "حقق لقبه الأول في 2023."],
+["أولمبيك مارسيليا هو النادي الفرنسي الوحيد الذي فاز بدوري أبطال أوروبا.", true, "توج باللقب عام 1993."],
+["كأس العالم 2002 استضافته كوريا الجنوبية واليابان.", true, "كانت أول نسخة تستضيفها دولتان."],
+["البرتغال فازت بيورو 2004 على أرضها.", false, "خسرت النهائي أمام اليونان."],
+["تشيلسي فاز بدوري الأبطال للمرة الأولى عام 2012.", true, "تغلب على بايرن ميونخ بركلات الترجيح."],
+["بايرن ميونخ فاز بستة ألقاب دوري أبطال أوروبا حتى 2020.", true, "لقبه السادس جاء في موسم 2019-20."],
+["أول نسخة من كأس أمم أفريقيا أقيمت عام 1957.", true, "شارك فيها عدد محدود من المنتخبات."],
+["السنغال فازت بكأس أمم أفريقيا للمرة الأولى عام 2021.", true, "حسمت اللقب أمام مصر بركلات الترجيح في النهائي الذي أقيم 2022."],
+["أتلتيكو مدريد فاز بدوري أبطال أوروبا عام 2014.", false, "خسر النهائي أمام ريال مدريد."],
+["كرواتيا بلغت نهائي كأس العالم للمرة الأولى عام 2018.", true, "خسرت أمام فرنسا في النهائي."],
+["منتخب إسبانيا فاز بيورو 2008 و2012 متتاليتين.", true, "حقق لقبين متتاليين بينهما كأس العالم 2010."],
+["رونالدينيو فاز بالكرة الذهبية عام 2005.", true, "كان في قمة تألقه مع برشلونة."],
+["ليفربول فاز بالدوري الإنجليزي الممتاز في موسم 2019-20.", true, "كان أول لقب له في حقبة البريميرليغ."],
+["نابولي حقق أول لقب دوري إيطالي له في موسم 1986-87.", true, "قاد مارادونا الفريق في تلك الحقبة."],
+["منتخب المغرب أصبح أول منتخب أفريقي يبلغ نصف نهائي كأس العالم عام 2022.", true, "حقق إنجازاً تاريخياً في قطر."],
+["ألمانيا فازت بكأس العالم 2010.", false, "إسبانيا توجت باللقب في جنوب أفريقيا."],
+["الكرة الذهبية لعام 2020 مُنحت لروبرت ليفاندوفسكي.", false, "لم تُمنح الجائزة في ذلك العام."],
+["الهدف الذهبي حسم نهائي يورو 2000.", true, "دافيد تريزيغيه سجل لفرنسا أمام إيطاليا."],
+["ريال مدريد فاز بدوري الأبطال 2016 و2017 و2018 متتالياً.", true, "ثلاثية أوروبية تاريخية في العصر الحديث."],
+["منتخب الأرجنتين خسر نهائي مونديال 2014 أمام ألمانيا.", true, "حسم ماريو غوتزه النهائي في الوقت الإضافي."],
+["أول كأس عالم للسيدات أقيمت عام 1991 في الصين.", true, "الولايات المتحدة فازت بالنسخة الأولى."]
+],
+expertPlayers:[
+["رونالدو نازاريو", ["بدأ مسيرته الأوروبية مع أيندهوفن.", "لعب لبرشلونة ثم إنتر وريال مدريد.", "فاز بكأس العالم مرتين كلاعب.", "نال الكرة الذهبية عامي 1997 و2002.", "لقبه الظاهرة."], "البرازيل"],
+["زين الدين زيدان", ["بدأ مسيرته الاحترافية مع كان.", "تألق مع يوفنتوس قبل ريال مدريد.", "سجل هدفين في نهائي مونديال 1998.", "فاز بالكرة الذهبية عام 1998.", "اشتهر بلمسته ورؤيته وصناعته للعب."], "فرنسا"],
+["أندريا بيرلو", ["لعب لبريشيا وإنتر وميلان.", "انتقل لاحقاً إلى يوفنتوس.", "فاز بكأس العالم 2006.", "اشتهر بدقة التمرير والكرات الثابتة.", "لقبه المايسترو."], "إيطاليا"],
+["تييري هنري", ["تدرج في موناكو قبل يوفنتوس.", "صنع مجده الأكبر مع أرسنال.", "كان ضمن منتخب فرنسا بطل العالم 1998.", "فاز بالحذاء الذهبي الإنجليزي عدة مرات.", "اشتهر بسرعته وإنهائه من الجهة اليسرى."], "فرنسا"],
+["راؤول غونزاليس", ["تدرج في أكاديمية ريال مدريد.", "حمل القميص رقم 7 لسنوات.", "فاز بثلاثة ألقاب دوري أبطال أوروبا.", "لعب لاحقاً لشالكه والسد.", "احتفل بأهدافه بتقبيل خاتمه."], "إسبانيا"],
+["ستيفن جيرارد", ["قضى معظم مسيرته مع ليفربول.", "كان قائد الفريق في نهائي إسطنبول 2005.", "لم يفز بالدوري الإنجليزي كلاعب.", "سجل في نهائي كأس الاتحاد 2006.", "ارتبط اسمه بالرقم 8."], "إنجلترا"],
+["فرانشيسكو توتي", ["قضى مسيرته تقريباً مع نادٍ واحد.", "قائد تاريخي لنادي روما.", "فاز بكأس العالم 2006.", "نال الحذاء الذهبي الأوروبي 2007.", "لقبه أمير روما."], "إيطاليا"],
+["ديفيد بيكهام", ["بدأ مع مانشستر يونايتد.", "اشتهر بالعرضيات والكرات الثابتة.", "لعب لريال مدريد ثم لوس أنجلوس غالاكسي.", "كان ضمن جيل 1992 الشهير.", "ارتبط اسمه بالقميص رقم 7 وبالرقم 23 لاحقاً."], "إنجلترا"],
+["صامويل إيتو", ["تألق مع برشلونة وإنتر.", "فاز بالثلاثية مع إنتر عام 2010.", "فاز بكأس أمم أفريقيا مرتين.", "لعب مهاجماً سريعاً وحاسماً.", "من أبرز نجوم الكاميرون تاريخياً."], "الكاميرون"],
+["ديدييه دروغبا", ["تألق مع تشيلسي في فترتين.", "سجل هدف التعادل في نهائي دوري الأبطال 2012.", "قاده للفوز باللقب بركلة الترجيح الحاسمة.", "لعب لمارسيليا وغالاتاسراي أيضاً.", "من أبرز مهاجمي ساحل العاج."], "ساحل العاج"],
+["لويس سواريز", ["تألق مع أياكس ثم ليفربول.", "انتقل إلى برشلونة عام 2014.", "شكل ثلاثياً هجومياً شهيراً مع ميسي ونيمار.", "فاز بالحذاء الذهبي الأوروبي مرتين.", "اشتهر بقدراته التهديفية والضغط."], "الأوروغواي"],
+["نيمار", ["برز في سانتوس البرازيلي.", "انتقل إلى برشلونة ثم باريس سان جيرمان.", "كان ضمن ثلاثي MSN.", "فاز بذهبية أولمبياد ريو 2016.", "ارتدى الرقم 10 مع البرازيل."], "البرازيل"],
+["سيرخيو راموس", ["بدأ مع إشبيلية قبل ريال مدريد.", "قائد ريال مدريد وإسبانيا في حقبة ذهبية.", "سجل هدف التعادل في نهائي دوري الأبطال 2014.", "فاز بكأس العالم 2010 ويورو مرتين.", "اشتهر بالصلابة والأهداف بالرأس."], "إسبانيا"],
+["كارليس بويول", ["قائد دفاعي أسطوري لبرشلونة.", "لعب طوال مسيرته الاحترافية مع النادي الكتالوني.", "رفع كأس العالم 2010 مع إسبانيا.", "سجل هدفاً بالرأس في نصف نهائي مونديال 2010.", "اشتهر بشعره الطويل وروحه القتالية."], "إسبانيا"],
+["تشافي هيرنانديز", ["تخرج من أكاديمية لا ماسيا.", "كان محور لعب برشلونة وإسبانيا.", "فاز بكأس العالم 2010 ويورو مرتين.", "اشتهر بالتمرير القصير والتحكم بالإيقاع.", "ارتبط بالقميص رقم 6."], "إسبانيا"],
+["أندريس إنييستا", ["تخرج من لا ماسيا.", "سجل هدف نهائي كأس العالم 2010.", "لعب لبرشلونة ثم فيسيل كوبي.", "لعب دوراً محورياً في تتويج برشلونة بدوري الأبطال 2009.", "اشتهر بالتحكم والمساحات الضيقة."], "إسبانيا"],
+["كاكا", ["تألق مع ميلان بعد بدايته في البرازيل.", "فاز بدوري الأبطال 2007.", "نال الكرة الذهبية في العام نفسه.", "لعب لريال مدريد لاحقاً.", "اشتهر بانطلاقاته العمودية بالكرة."], "البرازيل"],
+["كلارنس سيدورف", ["لعب لأياكس وريال مدريد وميلان.", "فاز بدوري الأبطال مع ثلاثة أندية مختلفة.", "لعب في خط الوسط.", "حقق اللقب مع أياكس وريال وميلان.", "يُعد من أكثر لاعبي الوسط تتويجاً أوروبياً."], "هولندا"],
+["باولو مالديني", ["قضى مسيرته مع ميلان.", "لعب قلب دفاع وظهيراً أيسر.", "فاز بخمسة ألقاب دوري أبطال أوروبا.", "كان قائد ميلان لسنوات طويلة.", "والده تشيزاري وابنه دانيال لعبا لميلان."], "إيطاليا"],
+["جيانلويجي بوفون", ["بدأ مسيرته مع بارما.", "انتقل إلى يوفنتوس عام 2001.", "فاز بكأس العالم 2006.", "لم يفز بدوري أبطال أوروبا.", "من أشهر حراس المرمى في التاريخ."], "إيطاليا"],
+["إيكر كاسياس", ["تخرج من أكاديمية ريال مدريد.", "قاد إسبانيا للتتويج بمونديال 2010.", "فاز بيورو 2008 و2012.", "لعب لاحقاً لبورتو.", "لقبه القديس."], "إسبانيا"],
+["روبرتو كارلوس", ["لعب لريال مدريد وإنتر.", "اشتهر بالتسديدات القوية والركلات الحرة.", "فاز بكأس العالم 2002.", "كان ظهيراً أيسر.", "سجل هدفاً شهيراً من ركلة حرة ضد فرنسا."], "البرازيل"],
+["باتريك فييرا", ["تألق مع أرسنال في إنجلترا.", "كان قائد فريق اللاهزيمون.", "فاز بكأس العالم 1998 ويورو 2000.", "لعب ليوفنتوس وإنتر أيضاً.", "اشتهر بالقوة البدنية والقيادة في الوسط."], "فرنسا"],
+["روي كين", ["قائد تاريخي لمانشستر يونايتد.", "لعب في خط الوسط الدفاعي.", "كان ضمن فريق الثلاثية عام 1999.", "بدأ مسيرته الإنجليزية مع نوتنغهام فورست.", "اشتهر بشخصيته الحادة والقيادية."], "أيرلندا"],
+["أريين روبن", ["لعب لتشيلسي وريال مدريد وبايرن.", "اشتهر بالانطلاق من الجهة اليمنى للداخل.", "سجل هدف الفوز في نهائي دوري الأبطال 2013.", "فاز بدوري الأبطال مع بايرن.", "كان جناحاً أعسر."], "هولندا"],
+["فرانك ريبيري", ["تألق مع بايرن ميونخ.", "شكل ثنائياً شهيراً مع روبن.", "فاز بدوري الأبطال 2013.", "حل ثانياً في الكرة الذهبية 2013.", "اشتهر بالمراوغة من الجهة اليسرى."], "فرنسا"],
+["لويس فيغو", ["لعب لبرشلونة ثم انتقل إلى ريال مدريد.", "فاز بالكرة الذهبية عام 2000.", "كان من نجوم الجيل الذهبي البرتغالي.", "لعب جناحاً وصانع لعب.", "انتقاله بين الغريمين أثار جدلاً كبيراً."], "البرتغال"],
+["ريفالدو", ["تألق مع برشلونة في نهاية التسعينيات.", "فاز بالكرة الذهبية عام 1999.", "كان ضمن منتخب البرازيل بطل العالم 2002.", "اشتهر بالقدم اليسرى والتسديد.", "لعب لاحقاً لميلان وأندية أخرى."], "البرازيل"],
+["غابرييل باتيستوتا", ["تألق مع فيورنتينا وروما.", "كان هدافاً بارزاً لمنتخب الأرجنتين.", "اشتهر بتسديداته القوية.", "لقبه باتيغول.", "فاز بالدوري الإيطالي مع روما عام 2001."], "الأرجنتين"],
+["رود خوليت", ["كان من نجوم ميلان الهولندي.", "فاز بالكرة الذهبية عام 1987.", "توج بيورو 1988 مع هولندا.", "لعب في الوسط والهجوم.", "اشتهر بشعره الطويل وقوته البدنية."], "هولندا"]
+],
+expertKnowledgeMega:[
+["في أي مدينة يقع نادي أياكس؟", ["أمستردام", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة أمستردام."],
+["ما الملعب المرتبط بنادي أياكس؟", ["يوهان كرويف أرينا", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي بايرن ميونخ؟", ["ميونخ", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة ميونخ."],
+["ما الملعب المرتبط بنادي بايرن ميونخ؟", ["أليانز أرينا", "ويمبلي", "سانتياغو برنابيو", "كامب نو"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي بوروسيا دورتموند؟", ["دورتموند", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة دورتموند."],
+["ما الملعب المرتبط بنادي بوروسيا دورتموند؟", ["سيغنال إيدونا بارك", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي ليفربول؟", ["ليفربول", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة ليفربول."],
+["ما الملعب المرتبط بنادي ليفربول؟", ["أنفيلد", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي مانشستر يونايتد؟", ["مانشستر", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة مانشستر."],
+["ما الملعب المرتبط بنادي مانشستر يونايتد؟", ["أولد ترافورد", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي أرسنال؟", ["لندن", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة لندن."],
+["ما الملعب المرتبط بنادي أرسنال؟", ["الإمارات", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي تشيلسي؟", ["لندن", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة لندن."],
+["ما الملعب المرتبط بنادي تشيلسي؟", ["ستامفورد بريدج", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي توتنهام؟", ["لندن", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة لندن."],
+["ما الملعب المرتبط بنادي توتنهام؟", ["توتنهام هوتسبير", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي ريال مدريد؟", ["مدريد", "لشبونة", "برشلونة", "روما"], 0, "النادي يرتبط بمدينة مدريد."],
+["ما الملعب المرتبط بنادي ريال مدريد؟", ["سانتياغو برنابيو", "ويمبلي", "أنفيلد", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي برشلونة؟", ["برشلونة", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة برشلونة."],
+["ما الملعب المرتبط بنادي برشلونة؟", ["سبوتيفاي كامب نو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي أتلتيكو مدريد؟", ["مدريد", "لشبونة", "برشلونة", "روما"], 0, "النادي يرتبط بمدينة مدريد."],
+["ما الملعب المرتبط بنادي أتلتيكو مدريد؟", ["رياض إير متروبوليتانو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي إشبيلية؟", ["إشبيلية", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة إشبيلية."],
+["ما الملعب المرتبط بنادي إشبيلية؟", ["رامون سانشيز بيزخوان", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي يوفنتوس؟", ["تورينو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة تورينو."],
+["ما الملعب المرتبط بنادي يوفنتوس؟", ["أليانز ستاديوم", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي ميلان؟", ["ميلانو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة ميلانو."],
+["ما الملعب المرتبط بنادي ميلان؟", ["سان سيرو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي إنتر؟", ["ميلانو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة ميلانو."],
+["ما الملعب المرتبط بنادي إنتر؟", ["سان سيرو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي روما؟", ["روما", "لشبونة", "مدريد", "ميلانو"], 0, "النادي يرتبط بمدينة روما."],
+["ما الملعب المرتبط بنادي روما؟", ["الأولمبيكو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي نابولي؟", ["نابولي", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة نابولي."],
+["ما الملعب المرتبط بنادي نابولي؟", ["دييغو أرماندو مارادونا", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي باريس سان جيرمان؟", ["باريس", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة باريس."],
+["ما الملعب المرتبط بنادي باريس سان جيرمان؟", ["بارك دي برانس", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي مارسيليا؟", ["مارسيليا", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة مارسيليا."],
+["ما الملعب المرتبط بنادي مارسيليا؟", ["فيلودروم", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي بنفيكا؟", ["لشبونة", "بورتو", "مدريد", "روما"], 0, "النادي يرتبط بمدينة لشبونة."],
+["ما الملعب المرتبط بنادي بنفيكا؟", ["دا لوز", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي بورتو؟", ["بورتو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة بورتو."],
+["ما الملعب المرتبط بنادي بورتو؟", ["دراغاو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي سبورتينغ لشبونة؟", ["لشبونة", "بورتو", "مدريد", "روما"], 0, "النادي يرتبط بمدينة لشبونة."],
+["ما الملعب المرتبط بنادي سبورتينغ لشبونة؟", ["جوزيه ألفالادي", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي سلتيك؟", ["غلاسكو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة غلاسكو."],
+["ما الملعب المرتبط بنادي سلتيك؟", ["سلتيك بارك", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي رينجرز؟", ["غلاسكو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة غلاسكو."],
+["ما الملعب المرتبط بنادي رينجرز؟", ["إيبروكس", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي غلطة سراي؟", ["إسطنبول", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة إسطنبول."],
+["ما الملعب المرتبط بنادي غلطة سراي؟", ["رامس بارك", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي فنربخشة؟", ["إسطنبول", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة إسطنبول."],
+["ما الملعب المرتبط بنادي فنربخشة؟", ["شكري سراج أوغلو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الهلال؟", ["الرياض", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة الرياض."],
+["ما الملعب المرتبط بنادي الهلال؟", ["المملكة أرينا", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الاتحاد؟", ["جدة", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة جدة."],
+["ما الملعب المرتبط بنادي الاتحاد؟", ["مدينة الملك عبدالله الرياضية", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الأهلي؟", ["جدة", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة جدة."],
+["ما الملعب المرتبط بنادي الأهلي؟", ["مدينة الملك عبدالله الرياضية", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي العين؟", ["العين", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة العين."],
+["ما الملعب المرتبط بنادي العين؟", ["هزاع بن زايد", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الوداد؟", ["الدار البيضاء", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة الدار البيضاء."],
+["ما الملعب المرتبط بنادي الوداد؟", ["محمد الخامس", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الأهلي المصري؟", ["القاهرة", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة القاهرة."],
+["ما الملعب المرتبط بنادي الأهلي المصري؟", ["القاهرة الدولي", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الزمالك؟", ["القاهرة", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة القاهرة."],
+["ما الملعب المرتبط بنادي الزمالك؟", ["القاهرة الدولي", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي الترجي؟", ["تونس", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة تونس."],
+["ما الملعب المرتبط بنادي الترجي؟", ["حمادي العقربي", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي بوكا جونيورز؟", ["بوينس آيرس", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة بوينس آيرس."],
+["ما الملعب المرتبط بنادي بوكا جونيورز؟", ["لا بومبونيرا", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي ريفر بليت؟", ["بوينس آيرس", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة بوينس آيرس."],
+["ما الملعب المرتبط بنادي ريفر بليت؟", ["مونومنتال", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي سانتوس؟", ["سانتوس", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة سانتوس."],
+["ما الملعب المرتبط بنادي سانتوس؟", ["فيلا بيلميرو", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["في أي مدينة يقع نادي فلامنغو؟", ["ريو دي جانيرو", "لشبونة", "مدريد", "روما"], 0, "النادي يرتبط بمدينة ريو دي جانيرو."],
+["ما الملعب المرتبط بنادي فلامنغو؟", ["ماراكانا", "ويمبلي", "سانتياغو برنابيو", "أليانز أرينا"], 0, "هذا هو الملعب المعروف للنادي، مع ملاحظة أن بعض الأندية تشارك ملاعب."],
+["ما المقصود بالضغط العكسي في كرة القدم؟", ["محاولة استعادة الكرة فور فقدانها", "التراجع إلى منطقة الجزاء", "الاعتماد على الكرات الطويلة", "تغيير مركز قلب الدفاع"], 0, "يُعرف أيضاً بالـ Gegenpressing."],
+["ما وظيفة لاعب الارتكاز رقم 6 غالباً؟", ["حماية العمق وربط البناء", "التمركز كمهاجم صريح", "مراقبة الحكم الرابع", "البقاء قرب الراية الركنية"], 0, "يعمل أمام قلبي الدفاع غالباً."],
+["ما المقصود بالـ half-space؟", ["الممر بين العمق والطرف", "دائرة المنتصف", "منطقة الست ياردات", "خط التماس"], 0, "مساحة داخلية بين القناة المركزية والجناح."],
+["ما الهدف الأساسي من بناء اللعب بثلاثة لاعبين في الخلف؟", ["خلق زيادة عددية أمام ضغط الخصم", "زيادة عدد المهاجمين داخل المنطقة دائماً", "إلغاء دور حارس المرمى", "إجبار الجناحين على البقاء بالخلف"], 0, "يساعد على إيجاد زوايا تمرير وتجاوز خط الضغط."],
+["ما معنى التمريرة العمودية؟", ["تمريرة تكسر خطوط الخصم باتجاه المرمى", "تمريرة للخلف فقط", "عرضية من خط التماس", "تمريرة لحارس المرمى"], 0, "تتقدم بالكرة عبر خطوط المنافس."],
+["ما المقصود بمصيدة التسلل؟", ["تقدم المدافعين لتجاوز المهاجمين خط التسلل", "وقوف المهاجم خلف الحارس", "تنفيذ ركلة حرة بسرعة", "تغيير اتجاه اللعب"], 0, "تتطلب تنسيقاً وتوقيتاً دقيقين."],
+["متى لا يُعاقب اللاعب على التسلل لمجرد وجوده في موقف تسلل؟", ["إذا لم يتدخل في اللعب أو يؤثر على الخصم", "كلما لمس الكرة", "إذا كان داخل منطقة الجزاء", "إذا كان أقرب للحارس"], 0, "الموقف وحده لا يكفي؛ يجب تحقق المشاركة المؤثرة."],
+["ما المقصود بالـ overload في التكتيك؟", ["خلق تفوق عددي في منطقة محددة", "اللعب دون حارس", "تبديل جميع اللاعبين", "إبعاد الفريق عن الكرة"], 0, "يُستخدم لصناعة خيارات تمرير وتقدم."],
+["ما وظيفة الظهير العكسي؟", ["الدخول إلى العمق والوسط أثناء الاستحواذ", "التمركز كمهاجم ثابت", "الوقوف خلف خط المرمى", "تنفيذ كل الركنيات"], 0, "يساعد في السيطرة على وسط الملعب."],
+["ما المقصود بالتحول الهجومي؟", ["الانتقال السريع للهجوم بعد استعادة الكرة", "العودة للدفاع بعد فقدان الكرة", "تبديل الحارس", "إبطاء اللعب بعد هدف"], 0, "تكون المساحات مفتوحة غالباً لحظة استعادة الكرة."],
+["ما المقصود بالتحول الدفاعي؟", ["تنظيم الفريق فور فقدان الاستحواذ", "الاندفاع للهجوم بعد قطع الكرة", "تنفيذ ركلة مرمى", "تغيير قائد الفريق"], 0, "يشمل الضغط الفوري أو استعادة الشكل الدفاعي."],
+["ما ميزة المهاجم الوهمي؟", ["الهبوط بين الخطوط وسحب المدافعين", "البقاء ثابتاً داخل الست ياردات", "التمركز دائماً كقلب دفاع", "منع بناء اللعب"], 0, "قد يخلق مساحات للقادمين من الخلف."],
+["ما معنى خط دفاع متقدم؟", ["تمركز المدافعين بعيداً عن مرماهم", "دفاع داخل منطقة الست ياردات", "اللعب بثلاثة حراس", "الاعتماد على مصيدة التسلل فقط"], 0, "يقلص المساحة بين الخطوط لكنه يترك مساحة خلفه."],
+["ما المقصود بالكتلة المتوسطة؟", ["تنظيم دفاعي في منتصف الملعب", "ضغط داخل منطقة الخصم فقط", "تراجع كامل داخل المنطقة", "دفاع رجل لرجل في كل الملعب"], 0, "توازن بين الضغط العالي والتكتل المنخفض."],
+["ما هي قاعدة الهدف خارج الأرض في مسابقات UEFA حالياً؟", ["أُلغيت منذ موسم 2021-22", "تُحتسب بهدفين دائماً", "تطبق في النهائي فقط", "تطبق عند التعادل في الذهاب فقط"], 0, "ألغى UEFA قاعدة الأهداف خارج الأرض في مسابقاته."],
+["كم مدة الشوط الواحد في المباراة القياسية؟", ["45 دقيقة", "40 دقيقة", "50 دقيقة", "30 دقيقة"], 0, "الوقت الأصلي 90 دقيقة قبل الوقت بدل الضائع."],
+["كم عدد التبديلات المعتاد المسموح بها حالياً في أغلب المسابقات الكبرى؟", ["خمسة", "ثلاثة", "سبعة دائماً", "اثنان"], 0, "تسمح اللوائح الحديثة غالباً بخمسة تبديلات مع شروط تنظيمية."],
+["هل يمكن تسجيل هدف مباشرة من ركلة البداية؟", ["نعم، في مرمى المنافس", "لا، يجب لمس لاعب آخر", "نعم، في أي مرمى", "فقط بعد ركلة ركنية"], 0, "يمكن إحراز هدف مباشرة في مرمى الخصم من ركلة البداية."],
+["ما القرار عند لمس اللاعب الكرة مرتين متتاليتين في تنفيذ ركلة جزاء قبل أن يلمسها لاعب آخر؟", ["ركلة حرة غير مباشرة للفريق المنافس غالباً", "إعادة ركلة الجزاء دائماً", "هدف للفريق المنفذ", "ركلة ركنية"], 0, "توجد استثناءات إذا كانت اللمسة الثانية باليد وفق القانون."],
+["ما المقصود بالـ xG؟", ["مؤشر احتمالية تسجيل التسديدة هدفاً", "عدد التمريرات الناجحة", "سرعة اللاعب القصوى", "عدد الأخطاء"], 0, "تُقدّر جودة الفرصة بناءً على خصائصها."],
+["ما المقصود بالـ xA؟", ["الأهداف المتوقعة من التمريرات الحاسمة المحتملة", "عدد العرضيات", "معدل الاستحواذ", "عدد التصديات"], 0, "يقيس جودة الفرص التي تصنعها التمريرات."],
+["ما المقصود بالـ PPDA في التحليل؟", ["عدد تمريرات الخصم المسموح بها لكل فعل دفاعي", "نسبة التسديدات على المرمى", "عدد التمريرات الطويلة", "معدل الركنيات"], 0, "يستخدم كمؤشر تقريبي لشدة الضغط."],
+["ما المقصود بالـ switch of play؟", ["نقل اللعب بسرعة إلى الجهة المقابلة", "إعادة الكرة للحارس", "تبديل مركز المهاجم", "تنفيذ رمية تماس قصيرة"], 0, "يستغل المساحة المتاحة في الطرف البعيد."],
+["ما وظيفة لاعب الـ box-to-box؟", ["المساهمة في منطقتي الجزاء دفاعياً وهجومياً", "التمركز داخل منطقة الجزاء فقط", "حراسة المرمى", "اللعب كجناح ثابت"], 0, "يغطي مساحات كبيرة بين المنطقتين."],
+["ما المقصود بالـ third-man run؟", ["تحرك لاعب ثالث لاستلام الكرة بعد تمريرتين", "تقدم ثلاثة مدافعين معاً", "تسديدة ثالثة في الهجمة", "ركضة الحكم"], 0, "تُستخدم لكسر الرقابة والضغط."]
+],
+expertRecordsMega:[
+["من فاز بكأس العالم 1998؟", ["فرنسا", "البرازيل", "إيطاليا", "ألمانيا"], 0, "فرنسا استضافت البطولة وتوجت باللقب."],
+["من فاز بكأس العالم 2006؟", ["إيطاليا", "فرنسا", "ألمانيا", "البرتغال"], 0, "حسمت إيطاليا النهائي بركلات الترجيح."],
+["من فاز بكأس العالم 2010؟", ["إسبانيا", "هولندا", "ألمانيا", "الأوروغواي"], 0, "هدف إنييستا حسم النهائي."],
+["من فاز بكأس العالم 2014؟", ["ألمانيا", "الأرجنتين", "البرازيل", "هولندا"], 0, "هدف غوتزه حسم النهائي."],
+["من فاز بكأس العالم 2022؟", ["الأرجنتين", "فرنسا", "كرواتيا", "المغرب"], 0, "حسمت الأرجنتين النهائي بركلات الترجيح."],
+["من فاز بيورو 2008؟", ["إسبانيا", "ألمانيا", "روسيا", "إيطاليا"], 0, "فازت إسبانيا على ألمانيا في النهائي."],
+["من فاز بيورو 2012؟", ["إسبانيا", "إيطاليا", "ألمانيا", "البرتغال"], 0, "فازت إسبانيا على إيطاليا في النهائي."],
+["من فاز بيورو 2016؟", ["البرتغال", "فرنسا", "ألمانيا", "ويلز"], 0, "هدف إيدر حسم النهائي."],
+["من فاز بيورو 2020 التي أقيمت في 2021؟", ["إيطاليا", "إنجلترا", "إسبانيا", "الدنمارك"], 0, "فازت إيطاليا على إنجلترا بركلات الترجيح."],
+["من فاز بيورو 2024؟", ["إسبانيا", "إنجلترا", "فرنسا", "ألمانيا"], 0, "تغلبت إسبانيا على إنجلترا في النهائي."],
+["من فاز بكوبا أمريكا 2021؟", ["الأرجنتين", "البرازيل", "أوروغواي", "كولومبيا"], 0, "هدف دي ماريا حسم النهائي."],
+["من فاز بكوبا أمريكا 2024؟", ["الأرجنتين", "كولومبيا", "أوروغواي", "البرازيل"], 0, "حافظت الأرجنتين على اللقب."],
+["من فاز بدوري أبطال أوروبا 2018؟", ["ريال مدريد", "ليفربول", "بايرن ميونخ", "يوفنتوس"], 0, "حقق ريال مدريد اللقب للمرة الثالثة توالياً."],
+["من فاز بدوري أبطال أوروبا 2019؟", ["ليفربول", "توتنهام", "برشلونة", "أياكس"], 0, "فاز ليفربول في النهائي الإنجليزي."],
+["من فاز بدوري أبطال أوروبا 2020؟", ["بايرن ميونخ", "باريس سان جيرمان", "لايبزيغ", "ريال مدريد"], 0, "هدف كومان حسم النهائي."],
+["من فاز بدوري أبطال أوروبا 2021؟", ["تشيلسي", "مانشستر سيتي", "ريال مدريد", "باريس"], 0, "هدف هافيرتز حسم النهائي."],
+["من فاز بدوري أبطال أوروبا 2022؟", ["ريال مدريد", "ليفربول", "مانشستر سيتي", "بايرن"], 0, "فينيسيوس سجل هدف النهائي."],
+["من فاز بدوري أبطال أوروبا 2023؟", ["مانشستر سيتي", "إنتر", "ريال مدريد", "ميلان"], 0, "حقق النادي الإنجليزي أول لقب له."],
+["من فاز بدوري أبطال أوروبا 2024؟", ["ريال مدريد", "بوروسيا دورتموند", "بايرن", "باريس"], 0, "تغلب على دورتموند في النهائي."],
+["من فاز بدوري أبطال أوروبا 2025؟", ["باريس سان جيرمان", "إنتر", "أرسنال", "ريال مدريد"], 0, "حقق باريس لقبه الأول في المسابقة."],
+["من سجل هدف إسبانيا في نهائي مونديال 2010؟", ["أندريس إنييستا", "دافيد فيا", "تشافي", "توريس"], 0, "سجل في الوقت الإضافي."],
+["من سجل هدف الفوز لمانشستر يونايتد في نهائي 1999؟", ["أولي غونار سولشاير", "تيدي شيرينغهام", "ديفيد بيكهام", "روي كين"], 0, "دخل بديلاً وسجل هدف الحسم."],
+["من سجل هدف تشيلسي في نهائي دوري الأبطال 2012؟", ["ديدييه دروغبا", "فرانك لامبارد", "خوان ماتا", "راميريز"], 0, "سجل التعادل ثم ركلة الترجيح الحاسمة."],
+["من سجل هدف الفوز في نهائي مونديال 2014؟", ["ماريو غوتزه", "توماس مولر", "ميروسلاف كلوزه", "مسعود أوزيل"], 0, "سجل أمام الأرجنتين في الوقت الإضافي."],
+["من سجل هدف الفوز في نهائي يورو 2016؟", ["إيدر", "كريستيانو رونالدو", "ناني", "كوينتراو"], 0, "سجل للبرتغال أمام فرنسا."],
+["من سجل هدف الفوز في نهائي يورو 2020؟", ["لم يُحسم بهدف؛ إيطاليا فازت بركلات الترجيح", "هاري كين", "ليوناردو بونوتشي", "فيديريكو كييزا"], 0, "انتهى الوقت الإضافي بالتعادل 1-1."],
+["من سجل هدف الفوز في نهائي كأس العالم 2022؟", ["لم يوجد هدف فاصل؛ حُسمت بركلات الترجيح", "ميسي", "مبابي", "دي ماريا"], 0, "انتهى النهائي 3-3 قبل الترجيح."],
+["ما المنتخب الذي بلغ نهائي مونديال 2018؟", ["كرواتيا", "بلجيكا", "إنجلترا", "البرازيل"], 0, "خسر أمام فرنسا في النهائي."],
+["ما المنتخب الذي بلغ نصف نهائي مونديال 2022 لأول مرة في تاريخه؟", ["المغرب", "السنغال", "اليابان", "البرتغال"], 0, "أصبح أول منتخب إفريقي يبلغ هذا الدور."],
+["من فاز بالكرة الذهبية 2006؟", ["فابيو كانافارو", "زين الدين زيدان", "رونالدينيو", "تييري هنري"], 0, "توج بعد قيادته إيطاليا لكأس العالم."],
+["من فاز بالكرة الذهبية 2007؟", ["كاكا", "كريستيانو رونالدو", "ليونيل ميسي", "ديدييه دروغبا"], 0, "تألق مع ميلان وتوج بدوري الأبطال."],
+["من فاز بالكرة الذهبية 2008؟", ["كريستيانو رونالدو", "ليونيل ميسي", "فرناندو توريس", "تشافي"], 0, "قدم موسماً كبيراً مع مانشستر يونايتد."],
+["من فاز بالكرة الذهبية 2009؟", ["ليونيل ميسي", "كريستيانو رونالدو", "تشافي", "إنييستا"], 0, "كانت الأولى في سلسلة جوائزه."],
+["من فاز بالكرة الذهبية 2010؟", ["ليونيل ميسي", "تشافي", "إنييستا", "ويسلي شنايدر"], 0, "نال الجائزة في عام تتويج إسبانيا بالمونديال."],
+["من فاز بالكرة الذهبية 2011؟", ["ليونيل ميسي", "كريستيانو رونالدو", "تشافي", "نيمار"], 0, "قاد برشلونة لموسم أوروبي مميز."],
+["من فاز بالكرة الذهبية 2012؟", ["ليونيل ميسي", "كريستيانو رونالدو", "أندريس إنييستا", "راداميل فالكاو"], 0, "سجل رقماً تهديفياً استثنائياً خلال العام."],
+["من فاز بالكرة الذهبية 2013؟", ["كريستيانو رونالدو", "فرانك ريبيري", "ليونيل ميسي", "زلاتان إبراهيموفيتش"], 0, "نال الجائزة بعد عام تهديفي قوي."],
+["من فاز بالكرة الذهبية 2014؟", ["كريستيانو رونالدو", "ليونيل ميسي", "مانويل نوير", "آريين روبن"], 0, "توج بدوري الأبطال مع ريال مدريد."],
+["من فاز بالكرة الذهبية 2015؟", ["ليونيل ميسي", "كريستيانو رونالدو", "نيمار", "لويس سواريز"], 0, "حقق الثلاثية مع برشلونة."],
+["من فاز بالكرة الذهبية 2016؟", ["كريستيانو رونالدو", "ليونيل ميسي", "أنطوان غريزمان", "لويس سواريز"], 0, "فاز بدوري الأبطال ويورو 2016."],
+["من فاز بالكرة الذهبية 2017؟", ["كريستيانو رونالدو", "ليونيل ميسي", "نيمار", "لوكا مودريتش"], 0, "قاد ريال مدريد إلى لقب أوروبي."],
+["من فاز بالكرة الذهبية 2018؟", ["لوكا مودريتش", "كريستيانو رونالدو", "ليونيل ميسي", "أنطوان غريزمان"], 0, "قاد كرواتيا إلى نهائي كأس العالم."],
+["من فاز بالكرة الذهبية 2019؟", ["ليونيل ميسي", "فيرجيل فان دايك", "كريستيانو رونالدو", "ساديو ماني"], 0, "نالها بعد موسم مميز مع برشلونة."],
+["من فاز بالكرة الذهبية 2021؟", ["ليونيل ميسي", "روبرت ليفاندوفسكي", "جورجينيو", "محمد صلاح"], 0, "توج بكوبا أمريكا مع الأرجنتين."],
+["من فاز بالكرة الذهبية 2022؟", ["كريم بنزيما", "ساديو ماني", "كيفن دي بروين", "محمد صلاح"], 0, "قاد ريال مدريد للتتويج الأوروبي."],
+["من فاز بالكرة الذهبية 2023؟", ["ليونيل ميسي", "إيرلينغ هالاند", "كيليان مبابي", "كيفن دي بروين"], 0, "جاءت بعد فوزه بكأس العالم."],
+["من فاز بالكرة الذهبية 2024؟", ["رودري", "فينيسيوس جونيور", "جود بيلينغهام", "داني كارفاخال"], 0, "توج مع مانشستر سيتي بيورو 2024 مع إسبانيا."],
+["من فاز بالكرة الذهبية 2025؟", ["عثمان ديمبيلي", "لامين يامال", "رافينيا", "محمد صلاح"], 0, "نال الجائزة بعد موسم مميز مع باريس سان جيرمان."]
+],
+expertTrueFalseMega:[
+["الأرجنتين فازت بكأس العالم 1986.", true, "قاد دييغو مارادونا المنتخب إلى اللقب."],
+["إيطاليا فازت بكأس العالم 2010.", false, "إسبانيا توجت في 2010؛ إيطاليا فازت في 2006."],
+["هولندا فازت بكأس العالم للرجال مرة واحدة.", false, "وصلت إلى النهائي ثلاث مرات ولم تفز باللقب."],
+["ألمانيا فازت بكأس العالم 2014.", true, "تغلبت على الأرجنتين في النهائي."],
+["فرنسا فازت بكأس العالم 1998 و2018.", true, "حققت لقبين في هاتين النسختين."],
+["المغرب أول منتخب إفريقي يصل نصف نهائي كأس العالم للرجال.", true, "حقق ذلك في مونديال قطر 2022."],
+["إسبانيا فازت بكأس العالم 2010.", true, "كان لقبها العالمي الأول."],
+["البرازيل فازت بكأس العالم 2002.", true, "تغلبت على ألمانيا في النهائي."],
+["إنجلترا فازت بكأس العالم 1966.", true, "استضافت البطولة وتوجت على أرضها."],
+["الأوروغواي فازت بأول نسختين من كأس العالم.", false, "فازت بنسخة 1930، أما 1934 فذهبت لإيطاليا."],
+["نهائي دوري الأبطال 2005 جمع ليفربول وميلان.", true, "النهائي الشهير في إسطنبول."],
+["نهائي دوري الأبطال 2013 جمع بايرن ودورتموند.", true, "كان نهائياً ألمانياً في ويمبلي."],
+["نهائي دوري الأبطال 2014 جمع ريال مدريد وأتلتيكو مدريد.", true, "حسم ريال مدريد اللقب بعد التمديد."],
+["نهائي دوري الأبطال 2018 جمع ريال مدريد وليفربول.", true, "فاز ريال مدريد في كييف."],
+["نهائي دوري الأبطال 2020 جمع بايرن وباريس.", true, "فاز بايرن بهدف كومان."],
+["نهائي دوري الأبطال 2023 جمع مانشستر سيتي وإنتر.", true, "فاز سيتي بهدف رودري."],
+["نهائي دوري الأبطال 2024 جمع ريال مدريد وبوروسيا دورتموند.", true, "فاز ريال مدريد بهدفين دون رد."],
+["أياكس فاز بثلاثة ألقاب أوروبية متتالية بين 1971 و1973.", true, "حقق ثلاثية تاريخية في كأس أوروبا."],
+["نوتنغهام فورست فاز بكأس أوروبا مرتين.", true, "توج عامي 1979 و1980."],
+["مانشستر سيتي فاز بأول لقب دوري أبطال في تاريخه عام 2023.", true, "تغلب على إنتر في النهائي."],
+["قاعدة الهدف خارج الأرض ما زالت مطبقة في مسابقات UEFA.", false, "أُلغيت بداية من موسم 2021-22."],
+["التسلل يُحتسب لمجرد وقوف اللاعب في موقف تسلل.", false, "لا بد من تدخل أو تأثير وفق القانون."],
+["يمكن تسجيل هدف مباشرة من ركلة ركنية.", true, "يسمى الهدف الأولمبي."],
+["يمكن تسجيل هدف مباشرة من ركلة البداية في مرمى المنافس.", true, "يسمح قانون اللعبة بذلك."],
+["لا يجوز تسجيل هدف مباشرة من رمية تماس.", true, "إذا دخلت الكرة مرمى الخصم مباشرة تُمنح ركلة مرمى."],
+["حارس المرمى لا يجوز له لمس الكرة بيده خارج منطقة جزائه.", true, "يُعامل كلاعب ميدان خارج المنطقة."],
+["كل لمسة يد من لاعب مدافع داخل المنطقة تعني ركلة جزاء.", false, "تخضع لمعايير قانون لمسة اليد والاستثناءات."],
+["الركلة الحرة غير المباشرة يمكن أن تسجل هدفاً دون لمس لاعب آخر.", false, "يجب أن تلمس لاعباً آخر قبل دخول المرمى."],
+["يمكن للحكم إشهار بطاقة صفراء للاعب البديل.", true, "العقوبات الانضباطية تشمل البدلاء."],
+["لا تحتسب ركلة الجزاء إذا انتهى الوقت الأصلي قبل تنفيذها.", false, "يمدد الوقت لتنفيذ ركلة الجزاء المستحقة."],
+["الوقت الأصلي للمباراة يتكون من شوطين مدة كل منهما 45 دقيقة.", true, "قبل الوقت بدل الضائع."],
+["الوقت الإضافي في مباريات خروج المغلوب يتكون عادة من شوطين مدة كل منهما 15 دقيقة.", true, "عند تطبيق الوقت الإضافي."],
+["ركلة المرمى يمكن أن تسجل هدفاً مباشرة في مرمى المنافس.", true, "إذا دخلت مرمى الخصم مباشرة يحتسب الهدف."],
+["التسلل لا يطبق مباشرة من رمية التماس.", true, "لا يوجد تسلل عند استلام الكرة مباشرة من رمية تماس."],
+["التسلل لا يطبق مباشرة من ركلة المرمى.", true, "ولا من الركلة الركنية أيضاً."],
+["التسلل لا يطبق مباشرة من الركلة الركنية.", true, "استثناء منصوص عليه في القانون."],
+["اللاعب الموجود في نصف ملعبه لا يعاقب بالتسلل.", true, "لا يوجد موقف تسلل في نصف ملعبه."],
+["يمكن أن يكون اللاعب متسللاً إذا كان على خط واحد مع ثاني آخر مدافع.", false, "يكون في موقف صحيح إذا كان على خط واحد."],
+["الكرة يجب أن تكون ساكنة عند تنفيذ الركلة الحرة.", true, "هذا من متطلبات تنفيذ الركلة الحرة."],
+["الهدف لا يحتسب إذا لم تعبر الكرة بكاملها خط المرمى.", true, "يجب أن تعبر الكرة بكاملها."],
+["عدد لاعبي الفريق داخل الملعب عند البداية 11.", true, "منهم حارس مرمى."],
+["يمكن استمرار المباراة إذا أصبح أحد الفريقين أقل من سبعة لاعبين.", false, "لا تستمر إذا أصبح الفريق أقل من سبعة."],
+["كل المباريات الرسمية تستخدم تقنية VAR.", false, "يعتمد استخدامها على لوائح المسابقة."],
+["تقنية VAR تتدخل في كل قرار تحكيمي صغير.", false, "تقتصر على فئات محددة من الوقائع المؤثرة."],
+["ركلة الجزاء تُنفذ من علامة تبعد 11 متراً عن خط المرمى تقريباً.", true, "المسافة الرسمية 11 متراً."],
+["عرض المرمى الرسمي 7.32 متر.", true, "24 قدماً تقريباً."],
+["ارتفاع المرمى الرسمي 2.44 متر.", true, "8 أقدام تقريباً."],
+["دائرة المنتصف نصف قطرها 9.15 متر.", true, "10 ياردات."],
+["منطقة الجزاء تمتد 16.5 متراً من خط المرمى.", true, "18 ياردة تقريباً."],
+["اللاعب الذي ينفذ رمية التماس يمكنه لمس الكرة مرة ثانية قبل أن يلمسها لاعب آخر.", false, "تُمنح ركلة حرة غير مباشرة غالباً."],
+["الكرة تصبح خارج اللعب إذا لامست الحكم وبقيت داخل الملعب دائماً.", false, "هناك حالات محددة توقف اللعب عند لمس الحكم."],
+["الفريق الذي يسجل أهدافاً أكثر يفوز بالمباراة.", true, "ما لم تنص المسابقة على حسم مختلف عند التعادل."]
+],
+expertPlayersMega:[
+["رونالدينيو", ["تألق مع برشلونة وميلان.", "فاز بكأس العالم 2002.", "نال الكرة الذهبية 2005.", "اشتهر بالمهارات والابتسامة.", "ارتبط بالقميص رقم 10."], "البرازيل"],
+["أليساندرو ديل بييرو", ["ارتبط اسمه بيوفنتوس.", "فاز بكأس العالم 2006.", "اشتهر بالتسديدات المقوسة.", "لعب مهاجماً وصانع لعب.", "حمل الرقم 10 مع يوفنتوس."], "إيطاليا"],
+["تشابي ألونسو", ["لعب لليفربول وريال مدريد وبايرن.", "فاز بكأس العالم 2010.", "اشتهر بالتمرير الطويل وتغيير جهة اللعب.", "لعب في مركز الوسط.", "أصبح مدرباً بعد الاعتزال."], "إسبانيا"],
+["فرانك لامبارد", ["تألق مع تشيلسي.", "فاز بدوري الأبطال 2012.", "كان لاعب وسط كثير التسجيل.", "يُعد من أبرز هدافي تشيلسي تاريخياً.", "ارتدى الرقم 8 غالباً."], "إنجلترا"],
+["بول سكولز", ["قضى مسيرته مع مانشستر يونايتد.", "كان جزءاً من جيل 1999.", "اشتهر بالتمرير والتسديد من بعيد.", "لعب لاعب وسط.", "ارتبط بالرقم 18."], "إنجلترا"],
+["واين روني", ["تألق مع مانشستر يونايتد وإيفرتون.", "سجل هدفاً مقصياً شهيراً ضد مانشستر سيتي.", "فاز بدوري الأبطال 2008.", "كان هدافاً تاريخياً لمانشستر يونايتد لفترة.", "لعب مهاجماً وصانع لعب."], "إنجلترا"],
+["سيرخيو بوسكيتس", ["تخرج من أكاديمية برشلونة.", "لعب محور ارتكاز.", "فاز بكأس العالم 2010.", "اشتهر بالتمركز والهدوء.", "كان جزءاً من حقبة تيكي تاكا."], "إسبانيا"],
+["جيرارد بيكيه", ["لعب لمانشستر يونايتد وبرشلونة.", "فاز بكأس العالم 2010.", "سجل في نهائي دوري الأبطال 2009.", "لعب قلب دفاع.", "اعتزل مع برشلونة."], "إسبانيا"],
+["داني ألفيش", ["لعب لبرشلونة ويوفنتوس وباريس.", "اشتهر كظهير أيمن هجومي.", "فاز بكوبا أمريكا مع البرازيل.", "حقق ألقاباً كثيرة مع برشلونة.", "كان من أبرز صانعي اللعب من الطرف."], "البرازيل"],
+["مارسيلو", ["لعب لريال مدريد.", "فاز بدوري أبطال أوروبا عدة مرات.", "لعب ظهيراً أيسر.", "اشتهر بالمهارة والتقدم الهجومي.", "قائد ريال مدريد في موسمه الأخير."], "البرازيل"],
+["توني كروس", ["لعب لبايرن وريال مدريد.", "فاز بكأس العالم 2014.", "اشتهر بدقة التمرير والتحكم بالإيقاع.", "اعتزل بعد يورو 2024.", "لعب في وسط الملعب."], "ألمانيا"],
+["توماس مولر", ["قضى معظم مسيرته مع بايرن ميونخ.", "فاز بكأس العالم 2014.", "اشتهر بمفهوم Raumdeuter.", "حقق دوري الأبطال مع بايرن.", "لاعب ألماني هجومي متعدد الأدوار."], "ألمانيا"],
+["مانويل نوير", ["حارس مرمى بايرن ميونخ.", "فاز بكأس العالم 2014.", "اشتهر بدور الحارس الليبرو.", "فاز بجائزة أفضل حارس في مونديال 2014.", "قائد ألماني."], "ألمانيا"],
+["فيليب لام", ["قائد بايرن وألمانيا سابقاً.", "فاز بكأس العالم 2014.", "لعب ظهيراً ووسطاً.", "اشتهر بالانضباط التكتيكي.", "لم يتلق بطاقة حمراء طوال مسيرته."], "ألمانيا"],
+["ميروسلاف كلوزه", ["مهاجم ألماني.", "هداف تاريخ كأس العالم للرجال.", "فاز بكأس العالم 2014.", "لعب لبايرن ولاتسيو.", "اشتهر بضربات الرأس والتمركز."], "ألمانيا"],
+["أوليفر كان", ["حارس أسطوري لبايرن ميونخ.", "نال الكرة الذهبية لكأس العالم 2002.", "وصل مع ألمانيا لنهائي 2002.", "اشتهر بشخصيته القوية.", "لقبه الملك كان."], "ألمانيا"],
+["فرانكو باريزي", ["قائد دفاعي تاريخي لميلان.", "ارتدى الرقم 6.", "كان قلب دفاع وقائداً.", "فاز بكؤوس أوروبية مع ميلان.", "اشتهر بقراءة اللعب."], "إيطاليا"],
+["جورجيو كيليني", ["قلب دفاع إيطالي.", "تألق مع يوفنتوس.", "فاز بيورو 2020.", "اشتهر بالقوة والالتحامات.", "قائد منتخب إيطاليا في النهائي."], "إيطاليا"],
+["أندريا بارزالي", ["قلب دفاع إيطالي.", "كان ضمن ثلاثي دفاع يوفنتوس الشهير.", "فاز بكأس العالم 2006.", "لعب ليوفنتوس.", "اشتهر بالتمركز والهدوء."], "إيطاليا"],
+["ويسلي شنايدر", ["لعب لريال مدريد وإنتر.", "فاز بالثلاثية مع إنتر 2010.", "وصل نهائي كأس العالم 2010.", "صانع لعب هولندي.", "اشتهر بالتمرير والتسديد."], "هولندا"],
+["ماركو فان باستن", ["مهاجم هولندي أسطوري.", "تألق مع ميلان.", "فاز بالكرة الذهبية ثلاث مرات.", "سجل هدفاً شهيراً في نهائي يورو 1988.", "اعتزل مبكراً بسبب الإصابة."], "هولندا"],
+["باتريك كلويفرت", ["تألق مع أياكس وبرشلونة.", "سجل هدف نهائي دوري الأبطال 1995.", "لعب مهاجماً.", "كان من جيل هولندي موهوب.", "لعب لمنتخب هولندا."], "هولندا"],
+["ساديو ماني", ["تألق مع ليفربول وبايرن.", "فاز بدوري أبطال أوروبا 2019.", "فاز بكأس أمم إفريقيا 2021 مع السنغال.", "اشتهر بالسرعة والضغط.", "مهاجم سنغالي."], "السنغال"],
+["رياض محرز", ["لعب لليستر ومانشستر سيتي.", "فاز بالدوري الإنجليزي مع ليستر 2016.", "فاز بدوري الأبطال مع سيتي 2023.", "جناح جزائري أعسر.", "اشتهر بالمراوغة واللمسة الأولى."], "الجزائر"]
+],
+expertKnowledgeUltra:[
+["أي نادٍ فاز بأول نسخة من كأس أوروبا (1956) على حساب ستاد ريمس الفرنسي 4-3؟", ["ريال مدريد", "ميلان", "بنفيكا", "إنتر ميلان"], 0, "أُقيم النهائي في ملعب بارك دي برانس بباريس."],
+["ما هو لقب كأس دوري أبطال أوروبا الشهير بسبب شكل مقبضيه الكبيرين؟", ["الدرع الذهبي", "ذات الأذنين", "الكأس الفضية", "كأس الملوك"], 1, "يُطلق عليه بالفرنسية La Coupe aux Grandes Oreilles."],
+["أي نادٍ برتغالي فاز بدوري أبطال أوروبا عام 2004 بقيادة جوزيه مورينيو؟", ["بنفيكا", "سبورتينغ لشبونة", "بورتو", "براغا"], 2, "تغلب في النهائي على موناكو 3-0 في ألمانيا."],
+["من سجل الهدف المقصي الشهير لريال مدريد في نهائي دوري أبطال أوروبا 2018 أمام ليفربول؟", ["كريم بنزيما", "غاريث بيل", "كريستيانو رونالدو", "مارسيلو"], 1, "انتهت المباراة بفوز ريال مدريد 3-1 في كييف."],
+["من سجل هدف الفوز لبايرن ميونخ في نهائي دوري أبطال أوروبا 2013 أمام دورتموند؟", ["توماس مولر", "أريين روبن", "فرانك ريبيري", "ماريو ماندزوكيتش"], 1, "جاء الهدف في الدقيقة 89 على ملعب ويمبلي."],
+["من سجل هدف الفوز لتشيلسي في نهائي دوري أبطال أوروبا 2021 ضد مانشستر سيتي؟", ["ماسون ماونت", "كاي هافيرتز", "تيمو فيرنر", "حكيم زياش"], 1, "أُقيم النهائي في مدينة بورتو البرتغالية."],
+["أي نادٍ حقق «الريمونتادا» التاريخية 6-1 أمام باريس سان جيرمان في 2017؟", ["ريال مدريد", "برشلونة", "بايرن ميونخ", "يوفنتوس"], 1, "سجل سيرجي روبيرتو الهدف السادس في الدقيقة 95."],
+["أي نادٍ أقصى برشلونة من نصف نهائي 2019 بالفوز 4-0 في أنفيلد بعد خسارة الذهاب 3-0؟", ["مانشستر سيتي", "ليفربول", "توتنهام", "تشيلسي"], 1, "سجل ديفوك أوريغي وفينالدوم ثنائية لكل منهما."],
+["من سجل هدف الفوز لتوتنهام ليبلغ نهائي دوري أبطال أوروبا 2019 على حساب أياكس؟", ["هاري كين", "لوكاس مورا", "سون هيونغ مين", "كريستيان إريكسن"], 1, "سجل هاتريك في الشوط الثاني في أمستردام."],
+["أي مدينة استضافت نهائي دوري أبطال أوروبا عام 2024؟", ["إسطنبول", "لندن (ويمبلي)", "مدريد", "باريس"], 1, "فاز ريال مدريد على بوروسيا دورتموند 2-0."],
+["أي مدينة استضافت نهائي دوري أبطال أوروبا عام 2023؟", ["باريس", "إسطنبول", "لشبونة", "ميونخ"], 1, "حقق فيه مانشستر سيتي لقبه الأول أمام إنتر."],
+["أي ملحن استوحي منه لحن نشيد دوري أبطال أوروبا الشهير؟", ["موتسارت", "هاندل (زادوك الكاهن)", "بيتهوفن", "باخ"], 1, "أعاد توني بريتن ترتيبه عام 1992."],
+["ما هو النظام الجديد لدوري أبطال أوروبا الذي بدأ في موسم 2024-2025؟", ["32 فريقاً في 8 مجموعات", "36 فريقاً في مرحلة دوري موحدة", "24 فريقاً بنظام الذهاب فقط", "40 فريقاً بنظام الإقصاء الفوري"], 1, "يلعب كل فريق 8 مباريات ضد 8 منافسين مختلفين."],
+["من هو اللاعب الذي سجل أسرع هدف في تاريخ نهائيات دوري أبطال أوروبا (51 ثانية)؟", ["محمد صلاح", "باولو مالديني", "فينيسيوس جونيور", "أليساندرو ديل بييرو"], 1, "سجله مالديني لميلان أمام ليفربول في نهائي 2005."],
+["أي نادٍ ألماني حقق لقب دوري أبطال أوروبا عام 1997 بتغلبه على يوفنتوس 3-1؟", ["بايرن ميونخ", "بوروسيا دورتموند", "هامبورغ", "باير ليفركوزن"], 1, "سجل لارس ريكن هدفاً رائعاً بعد ثوانٍ من دخوله."],
+["من فاز بأول نسخة من كأس العالم عام 1930؟", ["البرازيل", "أوروغواي", "الأرجنتين", "إيطاليا"], 1, "استضافت أوروغواي البطولة وتغلبت على الأرجنتين في النهائي 4-2."],
+["أي منتخب فاز بكأس العالم 1966؟", ["إنجلترا", "ألمانيا الغربية", "البرازيل", "البرتغال"], 0, "تُوجت إنجلترا باللقب على ملعب ويمبلي أمام ألمانيا الغربية."],
+["في أي دولة أقيمت كأس العالم 1994؟", ["المكسيك", "إيطاليا", "الولايات المتحدة", "فرنسا"], 2, "أقيم النهائي في ملعب روز بول بكاليفورنيا."],
+["أي منتخب حقق لقب كأس العالم 1978؟", ["هولندا", "الأرجنتين", "البرازيل", "إيطاليا"], 1, "أقيمت البطولة في الأرجنتين وفازت على هولندا 3-1 بعد التمديد."],
+["من سجل هدفَي فرنسا في نهائي كأس العالم 1998 من كرات رأسية؟", ["تييري هنري", "زين الدين زيدان", "إيمانويل بوتي", "ديدييه ديشان"], 1, "فازت فرنسا على البرازيل 3-0 في ستاد دو فرانس."],
+["أي منتخب حقق لقب كأس أمم أوروبا (يورو) 2016؟", ["فرنسا", "البرتغال", "ألمانيا", "ويلز"], 1, "سجل إيدر هدف الفوز في الشوط الإضافي الثاني."],
+["أي منتخب فاز بكأس أمم أوروبا (يورو) 2024؟", ["إنجلترا", "إسبانيا", "فرنسا", "ألمانيا"], 1, "تغلبت إسبانيا على إنجلترا 2-1 في نهائي برلين."],
+["أي منتخب فاز بكوبا أمريكا 2024؟", ["كولومبيا", "الأرجنتين", "أوروغواي", "البرازيل"], 1, "سجل لاوتارو مارتينيز هدف الفوز في الوقت الإضافي."],
+["أي منتخب فاز بكأس أمم إفريقيا 2023 (أقيمت مطلع 2024)؟", ["نيجيريا", "ساحل العاج", "المغرب", "السنغال"], 1, "حقق منتخب ساحل العاج اللقب على أرضه أمام نيجيريا 2-1."],
+["أي منتخب فاز بكأس أمم آسيا 2019 و2023 توالياً؟", ["اليابان", "كوريا الجنوبية", "قطر", "إيران"], 2, "حققت قطر اللقبين في الإمارات ثم الدوحة."],
+["ما أول منتخب عربي وإفريقي يبلغ نصف نهائي كأس العالم؟", ["الجزائر", "مصر", "المغرب", "تونس"], 2, "حقق المغرب هذا الإنجاز التاريخي في مونديال قطر 2022."],
+["أي منتخب أقصى ألمانيا من نصف نهائي كأس العالم 2006؟", ["إيطاليا", "فرنسا", "البرتغال", "إسبانيا"], 0, "سجل غروسو وديل بييرو هدفين في الدقائق الأخيرة من الإضافي."],
+["في أي عام فازت الدنمارك بكأس أمم أوروبا بشكل مفاجئ؟", ["1988", "1992", "1996", "2000"], 1, "شاركت بدلاً من يوغوسلافيا وتغلبت على ألمانيا 2-0 في النهائي."],
+["أي منتخب فاز بكأس العالم 1982 في إسبانيا؟", ["البرازيل", "ألمانيا الغربية", "إيطاليا", "الأرجنتين"], 2, "تألّق باولو روسي وتغلبت إيطاليا على ألمانيا الغربية 3-1."],
+["أي منتخب فاز بكأس أمم إفريقيا 2004 في تونس؟", ["المغرب", "تونس", "مصر", "نيجيريا"], 1, "تغلبت تونس على المغرب 2-1 في النهائي."],
+["من كان مدرب منتخب إسبانيا عند الفوز بكأس العالم 2010؟", ["لويس أراغونيس", "فيسنتي ديل بوسكي", "بيب غوارديولا", "لويس إنريكي"], 1, "تولى المهمة بعد تتويج إسبانيا بيورو 2008."],
+["أي منتخب فاز بأول بطولة كأس أمم أوروبا عام 1960؟", ["فرنسا", "الاتحاد السوفيتي", "يوغوسلافيا", "إسبانيا"], 1, "تغلب الاتحاد السوفيتي على يوغوسلافيا 2-1 في باريس."],
+["من سجل ثلاثية (هاتريك) في نهائي كأس العالم 2022 وخسر النهائي؟", ["أنطوان غريزمان", "كيليان مبابي", "أوليفييه جيرو", "عثمان ديمبيلي"], 1, "بات ثاني لاعب يسجل هاتريك في نهائي المونديال بعد جيف هيرست."],
+["أي منتخب يُلقب بـ«الآزوري»؟", ["فرنسا", "إيطاليا", "الأوروغواي", "اليونان"], 1, "يعني اللون الأزرق السماوي نسبةً للقميص التقليدي."],
+["أي منتخب يُلقب بـ«أسود الأطلس»؟", ["الجزائر", "تونس", "المغرب", "السنغال"], 2, "نسبةً إلى جبال الأطلس في المغرب."],
+["أي منتخب يُلقب بـ«السيليساو»؟", ["الأرجنتين", "البرازيل", "البرتغال", "تشيلي"], 1, "اللقب الشهير لمنتخب البرازيل الوطني."],
+["أي منتخب يُلقب بـ«الطواحين الهولندية»؟", ["بلجيكا", "الدنمارك", "هولندا", "النرويج"], 2, "كما يُعرف أيضاً بالمنتخب البرتقالي."],
+["أي منتخب يُلقب بـ«نسور قرطاج»؟", ["الجزائر", "ليبيا", "تونس", "موريتانيا"], 2, "نسبة إلى مدينة قرطاج التاريخية."],
+["أي منتخب يُلقب بـ«محاربي الصحراء»؟", ["مصر", "الجزائر", "السودان", "المغرب"], 1, "يُعرف أيضاً بـ«الخضر»."],
+["أي نادٍ فاز بدوري أبطال أوروبا موسم 2022-2023؟", ["إنتر ميلان", "مانشستر سيتي", "ريال مدريد", "بايرن ميونخ"], 1, "سجل رودري هدف الفوز في إسطنبول."],
+["أي نادٍ فاز بدوري أبطال أوروبا موسم 2021-2022؟", ["ليفربول", "ريال مدريد", "مانشستر سيتي", "تشيلسي"], 1, "فاز ريال مدريد 1-0 بهدف فينيسيوس جونيور."],
+["أي نادٍ فاز بدوري أبطال أوروبا موسم 2020-2021؟", ["مانشستر سيتي", "تشيلسي", "بايرن ميونخ", "باريس سان جيرمان"], 1, "سجل كاي هافيرتز هدف الفوز في بورتو."],
+["أي نادٍ فاز بدوري أبطال أوروبا موسم 2019-2020؟", ["باريس سان جيرمان", "بايرن ميونخ", "ليفربول", "لايبزيغ"], 1, "سجل كينغسلي كومان هدف الفوز في لشبونة."],
+["أي نادٍ حقق الثلاثية التاريخية مع جوزيه مورينيو عام 2010؟", ["تشيلسي", "ريال مدريد", "إنتر ميلان", "بورتو"], 2, "تغلب إنتر على بايرن ميونخ 2-0 في نهائي مدريد."],
+["من سجل هدف الفوز لبرشلونة في نهائي دوري الأبطال 1992 من ركلة حرة؟", ["خريستو ستويتشكوف", "رونالد كومان", "بيب غوارديولا", "مايكل لاودروب"], 1, "كان أول لقب أوروبي لبرشلونة في ويمبلي."],
+["أي نادٍ فاز بكأس أوروبا عام 1991 بركلات الترجيح؟", ["مارسيليا", "النجم الأحمر بلغراد", "ميلان", "بنفيكا"], 1, "تغلب النجم الأحمر على مارسيليا في نهائي باري."],
+["أي نادٍ فاز بأول نسخة من دوري أبطال أوروبا بنظامه الحديث عام 1993؟", ["ميلان", "أولمبيك مارسيليا", "برشلونة", "يوفنتوس"], 1, "سجل باسيل بولي هدف الفوز أمام ميلان 1-0."],
+["ما النادي الإنجليزي الذي يُلقب بـ«المدفعجية» (Gunners)؟", ["تشيلسي", "أرسنال", "توتنهام", "وست هام"], 1, "أُسس النادي في حي وولويتش في لندن."],
+["ما النادي الإيطالي الذي يُلقب بـ«الروسونيري»؟", ["إنتر ميلان", "إيه سي ميلان", "روما", "نابولي"], 1, "يعني الأحمر والأسود بلونَي قميصه."],
+["ما النادي الإيطالي الذي يُلقب بـ«النيراتزوري»؟", ["لاتسيو", "إنتر ميلان", "أتالانتا", "تورينو"], 1, "يعني الأسود والأزرق."],
+["ما النادي الإسباني الذي يُلقب بـ«الروخي بلانكوس»؟", ["إشبيلية", "أتلتيكو مدريد", "فالنسيا", "ريال بيتيس"], 1, "يعني الأحمر والأبيض."],
+["ما النادي الألماني الذي يُلقب بـ«أسود الفيستيفال»؟", ["شالكه 04", "بوروسيا دورتموند", "باير ليفركوزن", "شتوتغارت"], 1, "ملعبه الشهير هو سيغنال إيدونا بارك."],
+["أي نادٍ حقق الدوري الألماني موسم 2023-2024 بدون أي خسارة؟", ["بايرن ميونخ", "باير ليفركوزن", "بوروسيا دورتموند", "شتوتغارت"], 1, "قاد تشابي ألونسو ليفركوزن لهذا الإنجاز التاريخي."],
+["أي نادٍ إنجليزي فاز بلقب الدوري موسم 2003-2004 دون خسارة؟", ["مانشستر يونايتد", "أرسنال", "تشيلسي", "ليفربول"], 1, "عُرف ذلك الجيل باسم «اللاهزيمة» (The Invincibles)."],
+["ما هو اللقب الشهير لنادي برشلونة الإسباني؟", ["البلوغرانا", "الميرينغي", "البيانكونيري", "السيتيزنز"], 0, "نسبةً إلى اللونَين الأزرق والقرمزي."],
+["ما هو النادي الأكثر تتويجاً بلقب الدوري الأوروبي (اليوروبا ليغ)؟", ["إنتر ميلان", "إشبيلية", "ليفربول", "يوفنتوس"], 1, "يُعرف النادي الإسباني بتخصصه في هذه البطولة."],
+["في أي نادٍ لعب ليونيل ميسي قبل انتقاله إلى إنتر ميامي؟", ["برشلونة", "باريس سان جيرمان", "مانشستر سيتي", "نيويلز أولد بويز"], 1, "لعب في باريس لموسمين من 2021 حتى 2023."],
+["ما اسم ملعب نادي ريال مدريد التاريخي؟", ["كامب نو", "سانتياغو برنابيو", "واندا ميتروبوليتانو", "ميستايا"], 1, "يقع في العاصمة الإسبانية مدريد."],
+["ما اسم ملعب نادي مانشستر يونايتد؟", ["الاتحاد", "أولد ترافورد", "ستامفورد بريدج", "أنفيلد"], 1, "يُلقب بـ«مسرح الأحلام»."],
+["ما اسم ملعب نادي بايرن ميونخ؟", ["سيغنال إيدونا بارك", "أليانز أرينا", "الأولمبي ببرلين", "فولكس بارك"], 1, "يتميز بواجهته المضيئة المتغيرة الألوان."],
+["ما اسم ملعب نادي باريس سان جيرمان؟", ["ستاد دو فرانس", "بارك دي برانس", "فيلودروم", "غروباما"], 1, "يُعرف عربياً باسم «حديقة الأمراء»."],
+["في أي مدينة يقع ملعب سان سيرو (جوزيبي مياتزا)؟", ["روما", "تورينو", "ميلانو", "نابولي"], 2, "يتقاسمه ناديا ميلان وإنتر ميلان."],
+["في أي مدينة يقع ملعب ماراكانا الشهير؟", ["ساو باولو", "ريو دي جانيرو", "بوينس آيرس", "برازيليا"], 1, "استضاف نهائيَي كأس العالم 1950 و2014."],
+["في أي مدينة يقع ملعب لا بومبونيرا الخاص بنادي بوكا جونيورز؟", ["مونتيفيديو", "بوينس آيرس", "روساريو", "سانتياغو"], 1, "أحد أشهر الملاعب في أمريكا الجنوبية."],
+["أي نادٍ مصري يُلقب بـ«القلعة الحمراء» أو «نادي القرن» في إفريقيا؟", ["الزمالك", "الأهلي", "الإسماعيلي", "بيراميدز"], 1, "يتصدر سجل التتويج بدوري أبطال إفريقيا."],
+["أي نادٍ سعودي يُلقب بـ«الزعيم»؟", ["النصر", "الاتحاد", "الهلال", "الأهلي"], 2, "يُعد الأكثر تتويجاً بدوري أبطال آسيا."],
+["أي نادٍ مغربي يُلقب بـ«وداد الأمة»؟", ["الرجاء", "الوداد", "الجيش الملكي", "نهضة بركان"], 1, "يقع في مدينة الدار البيضاء."],
+["أي نادٍ تونسي يُلقب بـ«باب سويقة» أو «المكشخة»؟", ["النجم الساحلي", "الإفريقي", "الترجي الرياضي", "الصفاقسي"], 2, "من أبرز أندية تونس وإفريقيا."],
+["ماذا يُقصد بمصطلح «تيكي تاكا» (Tiki-Taka)؟", ["اللعب بالكرات الطويلة", "التمريرات القصيرة السريعة والاستحواذ", "الدفاع المنخفض فقط", "الهجمات المرتدة السريعة"], 1, "اشتهر به برشلونة ومنتخب إسبانيا بقيادة غوارديولا."],
+["ماذا يُقصد بمصطلح «غيغن بريسينغ» (Gegenpressing)؟", ["تغيير المراكز الهجومية", "الضغط المضاد الفوري بعد فقدان الكرة", "اللعب بخط دفاع متأخر", "إضاعة الوقت عند التقدم"], 1, "اشتهرت به فرق يورغن كلوب مثل دورتموند وليفربول."],
+["ما هو دور «الحارس الليبرو» (Sweeper Keeper)؟", ["تسديد الركلات الحرة دائماً", "التقدم خارج منطقته لقطع الكرات البينية وبناء اللعب", "البقاء على خط المرمى طوال اللقاء", "مراقبة مهاجم الخصم رجل لرجل"], 1, "يُعد مانويل نوير أبرز من جسّد هذا الدور حديثاً."],
+["ماذا يُقصد بـ«المهاجم الوهمي» (False 9)؟", ["مهاجم يكتفي بالوقوف داخل منطقة الجزاء", "لاعب يتراجع للوسط لسحب المدافعين وفتح المساحات", "جناح يلعب كظهير", "مدافع يتقدم في الركنيات"], 1, "استخدمه غوارديولا ببراعة مع ليونيل ميسي."],
+["أي منظمة هي المسؤولة عن وضع وتعديل قوانين لعبة كرة القدم؟", ["FIFA وحدها", "IFAB", "UEFA", "CAS"], 1, "مجلس الاتحاد الدولي لكرة القدم (IFAB) هو المشرع الرسمي للقوانين."],
+["كم عدد التبديلات المسموح بها في معظم البطولات الرسمية الحديثة خلال الوقت الأصلي؟", ["3 تبديلات", "4 تبديلات", "5 تبديلات", "6 تبديلات"], 2, "في 3 توقفات لعب بحد أقصى عدا الاستراحة بين الشوطين."],
+["ما اسم البطولة الأوروبية الثالثة التي أُطلقت عام 2021 بجانب الأبطال واليوروبا ليغ؟", ["كأس الإنترتوتو", "دوري المؤتمر الأوروبي", "كأس الكؤوس الأوروبية", "كأس السوبر"], 1, "فاز روما بنسختها الافتتاحية عام 2022."],
+["ما لون البطاقة التي استُخدمت تجريبياً أحياناً في بعض بطولات الفئات السنية للطرد المؤقت دون أن تكون ضمن القواعد الأساسية للفيفا للرجال الكبار؟", ["السوداء", "الزرقاء", "البنفسجية", "الخضراء"], 1, "البطاقات الرسمية المعتمدة للمباريات الكبرى هي الصفراء والحمراء."],
+["كم يبلغ عرض منطقة المرمى (منطقة الست ياردات) داخل منطقة الجزاء تقريباً؟", ["5.5 متر طولاً من خط المرمى", "11 متراً", "16.5 متراً", "9.15 متراً"], 0, "تُنفذ منها ركلات المرمى."],
+["في أي عام أُلغيت قاعدة الهدف خارج الأرض في مسابقات الأندية الأوروبية UEFA؟", ["2019", "2020", "2021", "2022"], 2, "دخل القرار حيز التنفيذ بدءاً من موسم 2021-2022."],
+["ما هو اسم التشكيل الدفاعي الإيطالي الشهير الذي يعتمد على القشاش (الليبرو)؟", ["تيكي تاكا", "كاتيناتشو", "جوجينج", "توتال فوتبول"], 1, "يعني «المزلاج» أو القفل الدفاعي المحكم."],
+["مع أي نادٍ ومنتخب ارتبطت فلسفة «الكرة الشاملة» (Total Football)؟", ["إيطاليا وميلان", "هولندا وأياكس", "إنجلترا وليفربول", "ألمانيا وبايرن"], 1, "أسسها رينوس ميتشيلز وجسدها يوهان كرويف."],
+["أي مدرب حقق لقب دوري أبطال أوروبا 5 مرات كمدرب مع ميلان وريال مدريد؟", ["بيب غوارديولا", "كارلو أنشيلوتي", "أليكس فيرغسون", "جوزيه مورينيو"], 1, "الأكثر تتويجاً بالبطولة بين المدربين حتى عام 2024."],
+["أي مدرب فاز بدوري أبطال أوروبا مع ناديين مختلفين في 2004 و2010؟", ["جوزيه مورينيو", "رافائيل بينيتيز", "فابيو كابيلو", "لويس فان خال"], 0, "مع بورتو البرتغالي ثم إنتر ميلان الإيطالي."],
+["من كان مدرب أرسنال خلال موسم «اللاهزيمة» 2003-2004؟", ["أليكس فيرغسون", "أرسين فينغر", "جورج غراهام", "أوناي إيمري"], 1, "قاد أرسنال لمدة 22 عاماً متواصلة."],
+["ما اسم الكرة الرسمية التي استُخدمت في نهائيات كأس العالم 2010 وأثارت جدلاً بسبب مسارها؟", ["تيلستار", "جابولاني", "برازوكا", "الرحلة"], 1, "صنعتها أديداس لبطولة جنوب إفريقيا."],
+["ما اسم الكرة الرسمية لبطولة كأس العالم 2022 في قطر؟", ["برازوكا", "تيلستار 18", "الرحلة", "فيفارنوفا"], 2, "استوحي تصميمها من العمارة والقوارب القطرية."],
+["أي مدينة تستضيف حفل توزيع جائزة الكرة الذهبية (Ballon d'Or) عادةً؟", ["مدريد", "باريس", "زيورخ", "لندن"], 1, "تقدمها مجلة فرانس فوتبول الفرنسية."],
+["أي دولة استضافت أول نسخة من كأس العالم للسيدات عام 1991؟", ["الولايات المتحدة", "الصين", "السويد", "ألمانيا"], 1, "فازت الولايات المتحدة باللقب الأول."],
+["ما اسم الديربي الذي يجمع بين برشلونة وريال مدريد؟", ["ديربي الغضب", "الكلاسيكو", "الديركلاسيكر", "ديربي ديلا مادونينا"], 1, "أحد أكثر المباريات مشاهدة في العالم."],
+["ما اسم الديربي الذي يجمع بين ميلان وإنتر ميلان؟", ["ديربي تورينو", "ديربي ديلا مادونينا", "ديربي ديلا كابيتالي", "سوبر كلاسيكو"], 1, "سُمي نسبةً إلى تمثال السيدة العذراء أعلى كاتدرائية ميلانو."],
+["ما اسم الديربي الذي يجمع بين بايرن ميونخ وبوروسيا دورتموند؟", ["ديربي الرور", "دير كلاسيكر", "الكلاسيكو", "الديربي الشمالي"], 1, "أقوى مواجهات كرة القدم الألمانية الحديثة."],
+["ما اسم الديربي الذي يجمع بين بوكا جونيورز وريفر بليت في الأرجنتين؟", ["كلاسيكو", "سوبر كلاسيكو", "ديربي العاصمة", "كلاسيكو البرازيل"], 1, "أحد أشرس وأعرق الديربيات العالمية."],
+["ما اسم الديربي الذي يجمع بين الأهلي والزمالك في مصر؟", ["ديربي النيل", "قمة الكرة المصرية / ديربي القاهرة", "ديربي المتوسط", "كلاسيكو الشمال"], 1, "أحد أعرق المواجهات في الكرة العربية والإفريقية."],
+["ما اسم ملعب منتخب إنجلترا الوطني الشهير في لندن؟", ["أنفيلد", "ويمبلي", "ستامفورد بريدج", "الإمارات"], 1, "يتميز بقوسه المعدني الضخم فوق المدرجات."],
+["أي نادٍ هولندي فاز بدوري أبطال أوروبا عام 1995 بقيادة لويس فان خال؟", ["فينورد", "آيندهوفن", "أياكس أمستردام", "ألكمار"], 2, "سجل باتريك كلويفرت هدف الفوز أمام ميلان."],
+["من سجل هدف الفوز الشهير في نهائي دوري أبطال أوروبا 1999 لمانشستر يونايتد في الدقيقة 93؟", ["تيدي شيرينغهام", "أولي غونار سولشاير", "ديفيد بيكهام", "دوايت يورك"], 1, "قلب يونايتد النتيجة أمام بايرن ميونخ في الوقت بدل الضائع."]
+],
+expertRecordsUltra:[
+["كم عدد ألقاب كأس العالم التي فازت بها البرازيل؟", ["4", "5", "6", "3"], 1, "توجت أعوام 1958، 1962، 1970، 1994، و2002."],
+["كم عدد ألقاب كأس العالم التي فازت بها ألمانيا وإيطاليا لكل منهما؟", ["3 ألقاب", "4 ألقاب", "5 ألقاب", "لقبان"], 1, "كل منهما توج باللقب 4 مرات."],
+["من هو الهداف التاريخي لكأس العالم للرجال برصيد 16 هدفاً؟", ["رونالدو نازاريو", "ميروسلاف كلوزه", "جيرد مولر", "كيليان مبابي"], 1, "حقق كلوزه هذا الرقم في مونديال 2014."],
+["من هو الهداف التاريخي لبطولة دوري أبطال أوروبا؟", ["ليونيل ميسي", "كريستيانو رونالدو", "روبرت ليفاندوفسكي", "كريم بنزيما"], 1, "سجل رونالدو أكثر من 140 هدفاً في المسابقة."],
+["كم مرة فاز ليونيل ميسي بجائزة الكرة الذهبية (Ballon d'Or) حتى عام 2024؟", ["6", "7", "8", "9"], 2, "حقق رقماً قياسياً تاريخياً بفوزه بـ8 كرات ذهبية."],
+["كم مرة فاز كريستيانو رونالدو بجائزة الكرة الذهبية (Ballon d'Or)؟", ["4", "5", "6", "3"], 1, "توج أعوام 2008، 2013، 2014، 2016، و2017."],
+["كم عدد الألقاب التي فاز بها ريال مدريد في دوري أبطال أوروبا حتى نهاية موسم 2023-2024؟", ["13", "14", "15", "16"], 2, "عزز رقمه القياسي باللقب الـ15 في ويمبلي."],
+["من هو صاحب الرقم القياسي لأكبر عدد من الأهداف في نسخة واحدة من كأس العالم (13 هدفاً)؟", ["جيرد مولر", "جوست فونتين", "بيليه", "أوزيبيو"], 1, "سجلها الفرنسي فونتين في مونديال 1958."],
+["ما هو أكبر فوز في تاريخ نهائيات كأس العالم؟", ["البرازيل 5-2 السويد (1958)", "فرنسا 3-0 البرازيل (1998)", "إيطاليا 4-2 المجر (1938)", "ألمانيا 3-2 المجر (1954)"], 0, "بفارق 3 أهداف، وتقاسمت فرنسا 1998 نفس الفارق."],
+["كم هدفاً سجل ليونيل ميسي مع برشلونة ومنتخب الأرجنتين في عام 2012 (رقم قياسي لسنة ميلادية)؟", ["79 هدفاً", "85 هدفاً", "91 هدفاً", "96 هدفاً"], 2, "حطم رقم جيرد مولر البالغ 85 هدفاً."],
+["من هو اللاعب الوحيد الذي فاز بكأس العالم 3 مرات كلاعب؟", ["دييغو مارادونا", "بيليه", "كافو", "فرانز بيكنباور"], 1, "توج أعوام 1958، 1962، و1970 مع البرازيل."],
+["كم عدد الأهداف التي سجلها منتخب ألمانيا أمام البرازيل في نصف نهائي مونديال 2014؟", ["5", "6", "7", "8"], 2, "انتهت المباراة الشهيرة بفوز ألمانيا 7-1."],
+["ما هي قيمة أغلى صفقة انتقال في تاريخ كرة القدم (نيمار إلى باريس سان جيرمان 2017)؟", ["180 مليون يورو", "200 مليون يورو", "222 مليون يورو", "250 مليون يورو"], 2, "تفعيل الشرط الجزائي في عقده مع برشلونة."],
+["أي منتخب حقق الرقم القياسي لأطول سلسلة لا هزيمة متتالية للمنتخبات الوطنية (37 مباراة)؟", ["إسبانيا", "إيطاليا", "الأرجنتين", "البرازيل"], 1, "حققت إيطاليا السلسلة بين 2018 و2021 بقيادة مانشيني."],
+["ما هو عدد النقاط القياسي في موسم واحد بالدوري الإنجليزي الممتاز؟", ["95 نقطة", "98 نقطة", "100 نقطة", "102 نقطة"], 2, "حققه مانشستر سيتي موسم 2017-2018 بقيادة غوارديولا."],
+["كم مرة فاز إيه سي ميلان بدوري أبطال أوروبا؟", ["5", "6", "7", "8"], 2, "يُعد ثاني أكثر الأندية تتويجاً بالبطولة بعد ريال مدريد."],
+["كم مرة فاز ليفربول وبايرن ميونخ بدوري أبطال أوروبا لكل منهما؟", ["5", "6", "7", "4"], 1, "توج كل منهما باللقب 6 مرات."],
+["كم مرة فاز برشلونة بدوري أبطال أوروبا حتى عام 2024؟", ["4", "5", "6", "7"], 1, "آخرها عام 2015 في برلين."],
+["كم عدد ألقاب الدوري الإنجليزي (بالمسمى القديم والجديد) تقريباً التي جعلت مانشستر يونايتد يتصدر حتى 2024؟", ["18", "19", "20", "21"], 2, "حقق 20 لقباً للدوري الإنجليزي."],
+["من هو اللاعب صاحب الرقم القياسي في عدد أهداف الدوري الإسباني (لا ليغا)؟", ["كريستيانو رونالدو", "ليونيل ميسي", "راؤول", "تيلمو زارا"], 1, "سجل ميسي 474 هدفاً في الليغا."],
+["من هو الهداف التاريخي للدوري الإنجليزي الممتاز (بنظام البريميرليغ منذ 1992)؟", ["واين روني", "آلان شيرر", "هاري كين", "سيرخيو أغويرو"], 1, "سجل شيرر 260 هدفاً في البريميرليغ."],
+["كم عدد الأهداف التي سجلها كريستيانو رونالدو في موسم واحد بدوري أبطال أوروبا (2013-2014) كرقم قياسي؟", ["15 هدفاً", "16 هدفاً", "17 هدفاً", "18 هدفاً"], 2, "رقم قياسي لم يُحطم بعد."],
+["كم عدد البطولات الرسمية لكأس أمم إفريقيا التي فاز بها منتخب مصر؟", ["5", "6", "7", "8"], 2, "الأكثر تتويجاً في القارة الإفريقية، منها ثلاثية 2006-2008-2010."],
+["من هو أكثر منتخب فاز ببطولة كأس أمم أوروبا (يورو) حتى عام 2024؟", ["ألمانيا (3)", "إسبانيا (4)", "فرنسا (2)", "إيطاليا (2)"], 1, "انفردت إسبانيا بالرقم القياسي بعد تتويجها بلقب 2024."],
+["من هما المنتخبان الأكثر تتويجاً بكوبا أمريكا حتى عام 2024؟", ["الأرجنتين (16) متقدمة على أوروغواي (15)", "البرازيل وأوروغواي", "الأرجنتين والبرازيل", "تشيلي وكولومبيا"], 0, "انفردت الأرجنتين بالرقم القياسي بعد لقب 2024."],
+["كم مرة فاز ريال مدريد بلقب دوري أبطال أوروبا بشكل متتالٍ تحت قيادة زيدان (2016–2018)؟", ["مرتين", "3 مرات", "4 مرات", "5 مرات"], 1, "أول نادٍ يحقق الثلاثية المتتالية بالنظام الحديث."],
+["من هو أسرع من سجل هدفاً في تاريخ كأس العالم (بعد 11 ثانية)؟", ["هاكان شوكور", "رونالدو", "كلينت ديمبسي", "دييغو مارادونا"], 0, "سجله التركي شوكور ضد كوريا الجنوبية في 2002."],
+["من هو أكثر لاعب مشاركة في تاريخ بطولات كأس العالم للرجال؟", ["لوثار ماتيوس", "ليونيل ميسي", "ميروسلاف كلوزه", "باولو مالديني"], 1, "وصل ميسي إلى 26 مباراة في مونديال قطر 2022."],
+["من هو اللاعب الوحيد الذي فاز بدوري أبطال أوروبا مع 3 أندية مختلفة؟", ["كريستيانو رونالدو", "كلارنس سيدورف", "زلاتان إبراهيموفيتش", "صامويل إيتو"], 1, "توج بها مع أياكس، ريال مدريد، وميلان."],
+["من هو الحارس الوحيد الذي فاز بجائزة الكرة الذهبية (Ballon d'Or)؟", ["جانلويجي بوفون", "ليف ياشين", "مانويل نوير", "دينو زوف"], 1, "توج بها الحارس السوفيتي عام 1963."],
+["من هو أكبر لاعب سناً فاز بلقب كأس العالم للرجال؟", ["بيليه", "دينو زوف", "كافو", "فابيو كانافارو"], 1, "كان عمره 40 عاماً عند تتويجه مع إيطاليا عام 1982."],
+["من هو أصغر لاعب سناً سجل هدفاً في نهائي كأس العالم؟", ["كيليان مبابي", "بيليه", "جيرد مولر", "ماريو كيمبيس"], 1, "كان عمر بيليه 17 عاماً في نهائي 1958."],
+["من هو اللاعب الذي سجل أكبر عدد من الأهداف الرسمية مع منتخب بلاده (تجاوز 130 هدفاً)؟", ["علي دائي", "كريستيانو رونالدو", "ليونيل ميسي", "فيرينك بوشكاش"], 1, "واصل رونالدو تحطيم الرقم القياسي الدولي مع البرتغال."],
+["كم عدد الدقائق التي استغرقها روبرت ليفاندوفسكي لتسجيل 5 أهداف أمام فولفسبورغ عام 2015؟", ["6 دقائق", "9 دقائق", "12 دقيقة", "15 دقيقة"], 1, "دخل بديلاً وسجل خماسية تاريخية بين الدقيقتين 51 و60."],
+["كم عدد الألقاب التي فاز بها بايرن ميونخ في الدوري الألماني بشكل متتالٍ (2013–2023)؟", ["9", "10", "11", "12"], 2, "انتهت السلسلة بتتويج باير ليفركوزن عام 2024."],
+["كم عدد المباريات الرسمية التي لعبها أرسنال في الدوري الإنجليزي موسم 2003-2004 دون خسارة؟", ["34", "36", "38", "40"], 2, "أنهى الموسم بسجل 26 فوزاً و12 تعادلاً."],
+["كم عدد الكرات الذهبية التي فاز بها يوهان كرويف؟", ["2", "3", "4", "1"], 1, "توج بها أعوام 1971، 1973، و1974."],
+["كم عدد الكرات الذهبية التي فاز بها ميشيل بلاتيني بشكل متتالٍ؟", ["2", "3", "4", "1"], 1, "توج بها أعوام 1983، 1984، و1985."],
+["كم مرة فاز رونالدو نازاريو (الظاهرة) بجائزة الكرة الذهبية؟", ["مرة واحدة", "مرتان", "3 مرات", "4 مرات"], 1, "توج بها عامي 1997 و2002."],
+["ما هو أكبر عدد من الأهداف سجله فريق واحد في مباراة واحدة بكأس العالم؟", ["9 أهداف", "10 أهداف", "11 هدفاً", "12 هدفاً"], 1, "فازت المجر على السلفادور 10-1 في مونديال 1982."],
+["من هو الهداف التاريخي لمنتخب مصر في كأس أمم إفريقيا؟", ["محمد صلاح", "حسام حسن", "حسن الشاذلي", "أبو تريكة"], 2, "سجل حسن الشاذلي 12 هدفاً، بينما يطارده محمد صلاح."],
+["من هو الهداف التاريخي لبطولة كأس أمم إفريقيا؟", ["ديدييه دروغبا", "صامويل إيتو", "حسام حسن", "لوران بوكو"], 1, "سجل الكاميروني إيتو 18 هدفاً في البطولة."],
+["كم مرة فاز النادي الأهلي المصري بدوري أبطال إفريقيا حتى نهاية موسم 2023-2024؟", ["10", "11", "12", "13"], 2, "توج باللقب الثاني عشر عام 2024 أمام الترجي."],
+["كم عدد ألقاب الدوري الإسباني التي حققها ريال مدريد حتى نهاية موسم 2023-2024؟", ["34", "35", "36", "37"], 2, "يُعد الأكثر تتويجاً بالليغا."],
+["كم عدد ألقاب الدوري الإيطالي التي فاز بها يوفنتوس رسمياً حتى عام 2024؟", ["34", "35", "36", "38"], 2, "الأكثر تتويجاً بلقب السكوديتو رسمياً."],
+["كم هدفاً سجل إيرلينغ هالاند في موسمه الأول بالدوري الإنجليزي الممتاز (2022-2023)؟", ["32 هدفاً", "34 هدفاً", "36 هدفاً", "38 هدفاً"], 2, "حطم الرقم القياسي لأكثر أهداف في موسم من 38 مباراة."],
+["من هو أكثر مدرب فوزاً بلقب الدوري الإنجليزي الممتاز (البريميرليغ)؟", ["بيب غوارديولا", "أليكس فيرغسون", "أرسين فينغر", "جوزيه مورينيو"], 1, "توج فيرغسون بـ13 لقباً في حقبة البريميرليغ."],
+["كم عدد المواسم التي قضاها باولو مالديني مع الفريق الأول لميلان؟", ["20 موسماً", "23 موسماً", "25 موسماً", "18 موسماً"], 2, "من موسم 1984-1985 حتى اعتزاله عام 2009."],
+["ما هو عدد اللاعبين الذين تتكون منهم قائمة الفريق الأساسية في كأس العالم (النظام الحديث)؟", ["21 لاعباً", "23 لاعباً", "26 لاعباً", "20 لاعباً"], 2, "سُمحت قائمة الـ26 لاعباً في مونديال 2022."],
+["من هو اللاعب الذي سجل في 5 نسخ مختلفة من كأس العالم للرجال؟", ["ليونيل ميسي", "كريستيانو رونالدو", "ميروسلاف كلوزه", "بيليه"], 1, "سجل رونالدو في نسخ 2006 و2010 و2014 و2018 و2022."]
+],
+expertTrueFalseUltra:[
+["أول بطولة لكأس العالم أُقيمت في أوروغواي عام 1930.", true, "فازت بها أوروغواي على حساب الأرجنتين."],
+["إنجلترا فازت بكأس العالم مرتين.", false, "فازت بها مرة واحدة فقط عام 1966."],
+["البرازيل هي المنتخب الوحيد الذي شارك في جميع نسخ كأس العالم للرجال.", true, "لم تغب عن أي نسخة منذ 1930."],
+["ريال مدريد فاز بأول خمس نسخ متتالية من كأس أوروبا (1956–1960).", true, "إنجاز تاريخي بقيادة ألفريدو دي ستيفانو."],
+["يُعد إيه سي ميلان النادي الإيطالي الأكثر تتويجاً بدوري أبطال أوروبا.", true, "توج بـ7 ألقاب."],
+["فاز يوفنتوس بدوري أبطال أوروبا 5 مرات.", false, "فاز به مرتين فقط (1985 و1996)."],
+["أرسنال فاز بدوري أبطال أوروبا في موسم اللاهزيمة.", false, "لم يفز بدوري الأبطال في تاريخه."],
+["مانشستر يونايتد حقق الثلاثية التاريخية عام 1999.", true, "الدوري والكأس ودوري الأبطال بقيادة فيرغسون."],
+["ليفربول قلب تأخره 3-0 إلى فوز بركلات الترجيح أمام ميلان في نهائي 2005.", true, "عُرف بـ«معجزة إسطنبول»."],
+["تشيلسي فاز بأول لقب دوري أبطال في تاريخه عام 2012.", true, "تغلب على بايرن ميونخ بركلات الترجيح في أليانز أرينا."],
+["باريس سان جيرمان فاز بدوري أبطال أوروبا عام 2020.", false, "خسر النهائي أمام بايرن ميونخ 1-0."],
+["باير ليفركوزن حقق الدوري الألماني 2023-2024 بدون خسارة.", true, "أول فريق يحقق ذلك في تاريخ البوندسليغا."],
+["البطاقة الصفراء الثانية في نفس المباراة تؤدي إلى طرد اللاعب ببطاقة حمراء.", true, "ويغادر اللاعب أرضية الملعب."],
+["يجوز للاعب الاحتياطي تنفيذ رمية التماس دون دخول الملعب.", false, "لا يجوز للاعب غير مشارك تنفيذ رمية التماس."],
+["يمكن احتساب هدف إذا دخلت الكرة المرمى بعد صفارة إيقاف اللعب من الحكم.", false, "اللعب يكون متوقفاً ولا يُحتسب الهدف."],
+["تُحتسب ركلة جزاء إذا ارتكب المدافع مخالفة متعمدة داخل منطقة جزائه والكرة في اللعب.", true, "وتُلغى فقط في حالات خاصة كالخطأ الذي لم يبدأ."],
+["يمكن أن يُسجَّل هدف بالخطأ في مرمى فريقك مباشرة من رمية تماس.", false, "يُحتسب بدلاً منه ركلة ركنية للفريق الخصم."],
+["عند تنفيذ ركلة الترجيح لا يجوز للمنفذ لمس الكرة مرة ثانية إلا بعد أن يلمسها لاعب آخر.", true, "حتى لو ارتدت من القائم أو العارضة."],
+["يحق للحارس إمساك الكرة بيديه إذا مررها له زميله بقدمه عن عمد.", false, "تُحتسب ركلة حرة غير مباشرة داخل المنطقة."],
+["يحق للحارس إمساك الكرة بيديه إذا أعادها له زميله بالرأس أو الصدر.", true, "ما لم تكن هناك حيلة متعمدة للتحايل على القانون."],
+["يجب أن يتواجد جزء من إحدى قدمي الحارس على خط المرمى عند تنفيذ ركلة الجزاء.", true, "أو على محاذاة خط المرمى عند لحظة ركل الكرة."],
+["لا يجوز للاعب المهاجم الوقوف داخل حائط الصد المكوّن من 3 مدافعين أو أكثر عند الركلة الحرة.", true, "يجب أن يبتعد متراً واحداً على الأقل."],
+["يمكن للحكم تعديل قراره بعد استئناف اللعب بضربة بداية أو ركلة حرة.", false, "لا يجوز التراجع عن القرار بعد استئناف اللعب (إلا لبعض الحالات الاستثنائية)."],
+["بطاقة الكابتن تمنح حاملها الحق في الاعتراض غير اللائق على الحكم.", false, "القائد مسؤول عن سلوك فريقه مثل باقي اللاعبين."],
+["المغرب هو أول منتخب إفريقي وعربي يصل لنصف نهائي كأس العالم.", true, "تحقق ذلك في مونديال قطر 2022."],
+["دييغو مارادونا سجل هدف «يد الله» ضد منتخب ألمانيا.", false, "سجله ضد منتخب إنجلترا في ربع نهائي 1986."],
+["زيدان طُرد في نهائي كأس العالم 2006 بعد نطحه ماركو ماتيراتزي.", true, "وكانت آخر مباراة في مسيرته."],
+["ليونيل ميسي فاز بجميع ألقابه الدولية الكبرى قبل عام 2020.", false, "فاز بكوبا أمريكا 2021 وكأس العالم 2022 بعد ذلك."],
+["لوكا مودريتش كسر احتكار ميسي ورونالدو للكرة الذهبية عام 2018.", true, "بعد قيادته كرواتيا لنهائي المونديال وريال مدريد للأبطال."],
+["كريم بنزيما فاز بالكرة الذهبية عام 2022.", true, "بعد موسم استثنائي مع ريال مدريد."],
+["رودري فاز بالكرة الذهبية عام 2024.", true, "توج بها لاعب وسط مانشستر سيتي ومنتخب إسبانيا."],
+["بيب غوارديولا حقق الثلاثية الأوروبية كمدرب مع ناديين مختلفين.", true, "مع برشلونة (2009) ومع مانشستر سيتي (2023)."],
+["كارلو أنشيلوتي هو المدرب الوحيد الذي فاز بجميع الدوريات الخمسة الكبرى في أوروبا.", true, "إيطاليا وإنجلترا وفرنسا وألمانيا وإسبانيا."],
+["ملعب ويمبلي الجديد يقع في مدينة مانشستر.", false, "يقع في العاصمة البريطانية لندن."],
+["ملعب أليانز أرينا يقع في مدينة ميونخ الألمانية.", true, "معقل نادي بايرن ميونخ."],
+["ملعب بارك دي برانس (حديقة الأمراء) هو الملعب الرسمي لبرشلونة.", false, "هو ملعب باريس سان جيرمان."],
+["يتقاسم ميلان وإنتر ميلان نفس الملعب في مدينة ميلانو.", true, "يُسمى سان سيرو عند ميلان وجوزيبي مياتزا عند إنتر."],
+["النجم المصري محمد صلاح لم يفز بلقب الدوري الإنجليزي الممتاز أبداً.", false, "فاز به مع ليفربول موسم 2019-2020."],
+["فاز رياض محرز بلقب الدوري الإنجليزي مع ناديين مختلفين.", true, "مع ليستر سيتي (2016) ومانشستر سيتي."],
+["فاز إيرلينغ هالاند بدوري أبطال أوروبا في موسمه الأول مع مانشستر سيتي.", true, "موسم 2022-2023."],
+["مباراة كرة القدم تبدأ دائماً برمي العملة لاختيار الكرة أو المرمى.", true, "يجريها الحكم مع قائدي الفريقين."],
+["تُمنح 3 نقاط للفوز ونقطة للتعادل في نظام الدوري القياسي.", true, "وصفر نقطة للخسارة."],
+["تم تطبيق تقنية خط المرمى رسمياً لأول مرة في كأس العالم 2014.", true, "لمنع الأهداف غير المحتسبة التي تعبر الخط."],
+["تم استخدام تقنية VAR لأول مرة في بطولات كأس العالم عام 2014.", false, "طُبقت لأول مرة في مونديال روسيا 2018."],
+["فاز منتخب اليونان بيورو 2004 بقيادة المدرب أوتو ريهاغل.", true, "إحدى أكبر مفاجآت كرة القدم الأوروبية."],
+["إسبانيا هي أول منتخب يفوز بثلاث بطولات كبرى متتالية (يورو 2008، مونديال 2010، يورو 2012).", true, "حقبة تاريخية لا تُنسى."],
+["لعب يوهان كرويف لنادي أياكس وبرشلونة وريال مدريد.", false, "لعب لأياكس وبرشلونة، ولم يلعب لريال مدريد."],
+["إدينسون كافاني هو الهداف التاريخي لمنتخب الأوروغواي.", false, "لويس سواريز يتصدر قائمة الهدافين التاريخيين."],
+["الجزائر فازت بكأس أمم إفريقيا مرتين (1990 و2019).", true, "الأولى على أرضها والثانية في مصر."],
+["الأهلي المصري والهلال السعودي كلاهما يقعان في نفس القارة.", false, "الأهلي في إفريقيا والهلال في آسيا."],
+["دوري أبطال آسيا للنخبة يحل محل الشكل التقليدي للبطولة اعتباراً من موسم 2024-2025.", true, "بنظام مرحلة دوري موحدة في الشرق والغرب."],
+["الرقم 10 يرتبط تاريخياً في كرة القدم باللاعب صانع الألعاب.", true, "وارتداه أساطير مثل بيليه ومارادونا وميسي."],
+["دور «الباك» أو الظهير يقتصر دائماً على الدفاع ولا يُسمح له بتجاوز منتصف الملعب.", false, "الظهير الحديث يساهم بقوة في الهجوم."],
+["الركلة الركنية تُنفذ عندما تعبر الكرة خط المرمى كاملة بعد لمسة أخيرة من لاعب مدافع.", true, "بخلاف ضربة المرمى إذا لمسها المهاجم."],
+["تُحتسب ركلة حرة مباشرة عند إعاقة الخصم بخشونة أو دفعه.", true, "وتكون ركلة جزاء إذا وقعت داخل المنطقة."],
+["يمكن للاعب استبدال حارس المرمى بزميل داخل الملعب بشرط إخبار الحكم وتبديل القميص.", true, "ويتم ذلك أثناء توقف اللعب."],
+["لا يجوز للاعب أن يشارك في المباراة وهو يرتدي مجوهرات أو خواتم قد تشكل خطراً.", true, "يُلزم الحكم اللاعب بإزالتها قبل اللعب."],
+["يُعد إضاعة الوقت بشكل متعمد مخالفة تستوجب البطاقة الصفراء.", true, "يدخل ضمن السلوك غير الرياضي."],
+["فازت الأرجنتين بكأس العالم 1986 بقيادة دييغو مارادونا.", true, "تغلبت على ألمانيا الغربية 3-2 في المكسيك."],
+["في مونديال 2026 سيشارك 48 منتخباً للمرة الأولى في تاريخ البطولة.", true, "تستضيفه الولايات المتحدة وكندا والمكسيك."]
+],
+expertPlayersUltra:[
+["دييغو مارادونا", ["نجم أرجنتيني أسطوري ارتدى الرقم 10.", "تألق مع نابولي وبرشلونة.", "قاد الأرجنتين للفوز بكأس العالم 1986.", "سجل هدفاً شهيراً باليد ضد إنجلترا.", "ملقب بالفتى الذهبي."], "الأرجنتين"],
+["بيليه", ["يُلقب بـ«الملك» أو الجوهرة السوداء.", "قضى معظم مسيرته مع نادي سانتوس.", "اللاعب الوحيد الذي فاز بكأس العالم 3 مرات.", "بدأ التتويج وهو بعمر 17 عاماً عام 1958.", "أسطورة برازيلية خالدة."], "البرازيل"],
+["يوهان كرويف", ["رائد فلسفة الكرة الشاملة.", "تألق مع أياكس وبرشلونة كلاعب ومدرب.", "فاز بالكرة الذهبية 3 مرات.", "ارتدى الرقم 14 مع منتخب هولندا.", "حملت حركة مراوغة شهيرة اسمه."], "هولندا"],
+["ألفريدو دي ستيفانو", ["أسطورة ريال مدريد في الخمسينيات.", "لعب لثلاثة منتخبات في مسيرته.", "قاد ريال مدريد لـ5 ألقاب أوروبية متتالية.", "لقبه السهم الأشقر.", "مهاجم شامل وُلد في الأرجنتين."], "الأرجنتين/إسبانيا"],
+["فرانز بيكنباور", ["أسطورة بايرن ميونخ وألمانيا.", "لقبه القيصر (Der Kaiser).", "اخترع وأتقن دور الليبرو الحديث.", "فاز بكأس العالم لاعباً (1974) ومدرباً (1990).", "فاز بالكرة الذهبية مرتين."], "ألمانيا"],
+["ميشيل بلاتيني", ["أسطورة وسط فرنسي.", "تألق مع يوفنتوس في الثمانينيات.", "فاز بالكرة الذهبية 3 مرات متتالية (1983-1985).", "قاد فرنسا للفوز بيورو 1984 بتسجيل 9 أهداف.", "اشتهر بالكرات الثابتة."], "فرنسا"],
+["روبرتو باجيو", ["نجم إيطالي صاحب تسريحة ذيل الحصان.", "فاز بالكرة الذهبية عام 1993.", "لعب ليوفنتوس وميلان وإنتر.", "أضاع ركلة الترجيح الحاسمة في نهائي 1994.", "لقبه ذيل الحصان الإلهي."], "إيطاليا"],
+["روماريو", ["مهاجم برازيلي قصير القامة فتاك.", "تألق مع آيندهوفن وبرشلونة.", "قاد البرازيل للقب كأس العالم 1994.", "نال جائزة أفضل لاعب في مونديال 1994.", "اشتهر بالإنهاء السريع داخل المنطقة."], "البرازيل"],
+["كافو", ["أحد أعظم الأظهرة في التاريخ.", "لعب لروما وميلان.", "خاض 3 نهائيات كأس عالم متتالية (1994، 1998، 2002).", "فاز بكأس العالم مرتين مع البرازيل.", "قائد السيليساو في 2002."], "البرازيل"],
+["كريم بنزيما", ["بدأ مسيرته مع أولمبيك ليون.", "لعب 14 موسماً مع ريال مدريد.", "فاز بدوري أبطال أوروبا 5 مرات.", "توج بالكرة الذهبية عام 2022.", "مهاجم فرنسي انتقل إلى الاتحاد السعودي."], "فرنسا"],
+["روبرت ليفاندوفسكي", ["تألق مع بوروسيا دورتموند وبايرن ميونخ.", "سجل 5 أهداف في 9 دقائق ضد فولفسبورغ.", "حقق الثلاثية مع بايرن 2020.", "انتقل إلى برشلونة عام 2022.", "قائد وهداف منتخب بولندا التاريخي."], "بولندا"],
+["إيرلينغ هالاند", ["مهاجم نرويجي فارع الطول.", "برز مع سالزبورغ ثم دورتموند.", "حطم رقم الأهداف في موسم واحد بالبريميرليغ مع السيتي (36).", "فاز بدوري الأبطال 2023.", "لقبه الآلة أو الفايكنغ."], "النرويج"],
+["فينيسيوس جونيور", ["جناح برازيلي سريع.", "انتقل من فلامنغو إلى ريال مدريد.", "سجل هدف الفوز في نهائي دوري الأبطال 2022.", "سجل أيضاً في نهائي دوري الأبطال 2024.", "أحد أبرز نجوم الجيل الحالي."], "البرازيل"],
+["جود بيلينغهام", ["لاعب وسط إنجليزي شاب.", "بدأ مع برمنغهام وتألق مع دورتموند.", "انتقل إلى ريال مدريد عام 2023 وتوج بالأبطال والليغا.", "اشتهر باحتفاله برفع ذراعيه.", "يلعب في خط الوسط الهجومي."], "إنجلترا"],
+["لامين يامال", ["خريج أكاديمية لا ماسيا في برشلونة.", "حقق أرقاماً قياسية كأصغر لاعب وهداف في يورو.", "فاز مع إسبانيا بيورو 2024.", "يلعب جناحاً أيمن بقدم يسرى مميزة.", "موهبة إسبانية صاعدة بقوة."], "إسبانيا"],
+["رودري", ["لاعب وسط ارتكاز إسباني.", "لعب لفياريال وأتلتيكو مدريد قبل مانشستر سيتي.", "سجل هدف الفوز في نهائي دوري الأبطال 2023.", "توج بيورو 2024 مع إسبانيا.", "فاز بالكرة الذهبية عام 2024."], "إسبانيا"],
+["كيفين دي بروين", ["صانع ألعاب بلجيكي استثنائي.", "مرّ بتشيلسي وتألق مع فولفسبورغ.", "أيقونة وسط مانشستر سيتي بقيادة غوارديولا.", "فاز بدوري الأبطال 2023.", "يشتهر بالتمريرات البينية الدقيقة."], "بلجيكا"],
+["هاري كين", ["هداف تاريخي لتوتنهام ومنتخب إنجلترا.", "فاز بالحذاء الذهبي في مونديال 2018.", "انتقل إلى بايرن ميونخ في 2023.", "مهاجم متكامل في التسديد وصناعة اللعب.", "قائد منتخب الأسود الثلاثة."], "إنجلترا"],
+["سيرخيو أغويرو", ["مهاجم أرجنتيني تألق مع أتلتيكو مدريد.", "أسطورة مانشستر سيتي وهدافه التاريخي.", "سجل هدف اللقب القاتل في الدقيقة 93:20 عام 2012.", "فاز بكوبا أمريكا 2021.", "اعتزل بسبب مشكلة في القلب."], "الأرجنتين"],
+["أنطوان غريزمان", ["تألق مع ريال سوسيداد وأتلتيكو مدريد.", "لعب أيضاً لبرشلونة.", "فاز بكأس العالم 2018 مع فرنسا.", "كان هدافاً وأفضل لاعب في يورو 2016.", "الهداف التاريخي لأتلتيكو مدريد."], "فرنسا"],
+["نغولو كانتي", ["لاعب وسط دفاعي فرنسي لا يكل.", "فاز بالدوري الإنجليزي مع ليستر سيتي 2016.", "فاز بالدوري ودوري الأبطال مع تشيلسي.", "توج بكأس العالم 2018.", "انتقل إلى الاتحاد السعودي."], "فرنسا"],
+["فيرجيل فان دايك", ["مدافع هولندي فارع الطول.", "انضم إلى ليفربول من ساوثهامبتون.", "فاز بدوري الأبطال 2019 والدوري الإنجليزي 2020.", "حقق المركز الثاني في الكرة الذهبية 2019.", "قائد ليفربول ومنتخب هولندا."], "هولندا"],
+["أشرف حكيمي", ["ظهير أيمن مغربي فائق السرعة.", "نشأ في أكاديمية ريال مدريد.", "لعب لدورتموند وإنتر ميلان وباريس سان جيرمان.", "أحد أبطال إنجاز المغرب التاريخي في مونديال 2022.", "يلعب لمنتخب أسود الأطلس."], "المغرب"],
+["ياسين بونو", ["حارس مرمى مغربي مميز.", "تألق مع إشبيلية وفاز بالدوري الأوروبي مرتين.", "لعب دوراً حاسماً بركلات الترجيح في مونديال 2022.", "انتقل إلى نادي الهلال السعودي.", "فاز بجائزة زامورا في الليغا."], "المغرب"],
+["حكيم زياش", ["جناح وصانع ألعاب مغربي أعسر.", "تألق مع أياكس في موسم 2018-2019.", "فاز بدوري أبطال أوروبا مع تشيلسي 2021.", "لعب لغلطة سراي.", "يلقب بـ«الساحر»."], "المغرب"],
+["محمد أبو تريكة", ["أسطورة خط الوسط في الأهلي المصري.", "فاز بكأس أمم إفريقيا 2006 و2008.", "سجل هدف الفوز في نهائي دوري أبطال إفريقيا 2006 بالوقت القاتل.", "لقبه الماجيكو أو أمير القلوب.", "أحد أبرز نجوم الكرة العربية تاريخياً."], "مصر"],
+["عمر السومة", ["مهاجم سوري بارز.", "أصبح الهداف التاريخي للدوري السعودي للمحترفين لسنوات.", "تألق بشكل لافت مع النادي الأهلي السعودي.", "يشتهر بالضربات الحرة والرأسية.", "قائد وهداف منتخب سوريا."], "سوريا"],
+["ماجد عبد الله", ["أسطورة كرة القدم السعودية.", "قضى مسيرته كاملة مع نادي النصر.", "لقبه بيليه الصحراء أو السهم الملتهب.", "قاد السعودية للفوز بكأس آسيا مرتين.", "أحد أبرز الهدافين العرب عبر التاريخ."], "السعودية"],
+["سالم الدوسري", ["جناح سعودي يلعب لنادي الهلال.", "سجل هدف الفوز التاريخي للسعودية أمام الأرجنتين في مونديال 2022.", "توج بجائزة أفضل لاعب في آسيا 2022.", "حقق دوري أبطال آسيا مع الهلال.", "يلقب بـ«التورنيدو»."], "السعودية"],
+["يوسف المساكني", ["نجم وسط وهجوم تونسي.", "بدأ مسيرته مع الترجي الرياضي التونسي.", "تألق لسنوات طويلة في الدوري القطري.", "لقبه «النمس».", "أحد قادة منتخب نسور قرطاج."], "تونس"],
+["رابح ماجر", ["أسطورة كرة القدم الجزائرية.", "سجل هدفاً تاريخياً بالكعب في نهائي كأس أوروبا 1987.", "قاد بورتو للتتويج الأوروبي.", "توج بكأس أمم إفريقيا 1990 مع الجزائر.", "حمل الرقم 11 و8."], "الجزائر"],
+["أوكوتشا", ["صانع ألعاب نيجيري مهاري جداً.", "لعب لآينتراخت فرانكفورت وفنربخشة وباريس وبولتون.", "توج بكأس أمم إفريقيا 1994.", "اشتهر بمراوغاته الاستعراضية الساحرة.", "اسمه الأول جاي جاي."], "نيجيريا"],
+["جورج ويا", ["اللاعب الإفريقي الوحيد الفائز بالكرة الذهبية (1995).", "تألق مع موناكو وباريس سان جيرمان وميلان.", "انتُخب لاحقاً رئيساً لجمهورية ليبيريا.", "سجل هدفاً أسطورياً من منطقته حتى المرمى مع ميلان.", "مهاجم ليبيري فذ."], "ليبيريا"],
+["عبيدي بيليه", ["أسطورة كرة القدم الغانية.", "تألق مع أولمبيك مارسيليا.", "فاز بدوري أبطال أوروبا 1993.", "فاز بجائزة أفضل لاعب إفريقي 3 مرات متتالية.", "والد اللاعبَين أندريه وجوردان أيو."], "غانا"],
+["روي كوستا", ["صانع ألعاب برتغالي أنيق.", "تألق مع فيورنتينا وميلان وبنفيكا.", "فاز بدوري أبطال أوروبا 2003 مع ميلان.", "لقبه المايسترو في إيطاليا.", "لعب لمنتخب البرتغال الذهبي."], "البرتغال"],
+["غاريث بيل", ["بدأ كظهير أيسر مع توتنهام قبل أن يصبح جناحاً هجومياً.", "انتقل إلى ريال مدريد في صفقة قياسية 2013.", "سجل هدفاً مقصياً أسطورياً في نهائي الأبطال 2018.", "قاد ويلز لنصف نهائي يورو 2016.", "فاز بـ5 ألقاب دوري أبطال."], "ويلز"],
+["سون هيونغ مين", ["نجم هجوم كوريا الجنوبية.", "تألق مع باير ليفركوزن ثم توتنهام هوتسبير.", "أول لاعب آسيوي يفوز بالحذاء الذهبي للبريميرليغ (2021-2022).", "قائد توتنهام ومنتخب بلاده.", "اشتهر بالسرعة والتسديد بكلتا القدمين."], "كوريا الجنوبية"],
+["إيدين هازارد", ["جناح بلجيكي مهاري.", "برز مع ليل الفرنسي ثم أصبح نجم تشيلسي الأول.", "فاز بالدوري الإنجليزي مرتين مع تشيلسي.", "انتقل إلى ريال مدريد عام 2019.", "قاد بلجيكا لبرونزية مونديال 2018."], "بلجيكا"],
+["روبرتو فيرمينو", ["مهاجم برازيلي متعدد الأدوار.", "شكل ثلاثياً نارياً مع صلاح وماني في ليفربول.", "فاز بدوري الأبطال 2019 والبريميرليغ 2020.", "اشتهر بالضغط والتمريرات بدون نظر.", "انتقل إلى الأهلي السعودي."], "البرازيل"],
+["بيتر شمايكل", ["حارس مرمى دنماركي عملاق.", "حارس مانشستر يونايتد التاريخي في التسعينيات.", "فاز بيورو 1992 بشكل مفاجئ.", "توج بالثلاثية التاريخية 1999.", "والد الحارس كاسبر شمايكل."], "الدنمارك"],
+["بيتر تشيك", ["حارس مرمى تشيكي أسطوري.", "اشتهر بارتداء واقي الرأس بعد إصابته.", "لعب لتشيلسي ثم أرسنال.", "صاحب الرقم القياسي لأكثر شباك نظيفة في البريميرليغ (202).", "فاز بدوري الأبطال 2012."], "التشيك"],
+["تيبو كورتوا", ["حارس مرمى بلجيكي طويل القامة.", "تألق مع أتلتيكو مدريد وتشيلسي قبل ريال مدريد.", "رجل نهائي دوري أبطال أوروبا 2022 بتصدياته الحاسمة.", "فاز بجائزة القفاز الذهبي في مونديال 2018.", "أحد أفضل الحراس في العالم."], "بلجيكا"],
+["ماركو رويس", ["أيقونة بوروسيا دورتموند الحديثة.", "قضى أكثر من عقد مع النادي وأصبح قائده.", "حرمته الإصابات من التواجد في مونديال 2014.", "انتقل إلى لوس أنجلوس غالاكسي عام 2024.", "نجم ألماني وفي لناديه."], "ألمانيا"],
+["أندريه شيفتشينكو", ["مهاجم أوكراني أسطوري.", "تألق مع دينامو كييف وميلان الإيطالي.", "فاز بالكرة الذهبية عام 2004.", "سجل ركلة الترجيح الحاسمة لميلان في نهائي الأبطال 2003.", "لقبه «شيفا»."], "أوكرانيا"],
+["راداميل فالكاو", ["مهاجم كولومبي هداف.", "تألق مع بورتو وأتلتيكو مدريد وموناكو.", "لقبه «النمر» (El Tigre).", "فاز بالدوري الأوروبي مرتين متتاليتين.", "الهداف التاريخي لمنتخب كولومبيا."], "كولومبيا"],
+["ديفيد فيا", ["مهاجم إسباني قناص.", "تألق مع فالنسيا ثم برشلونة وأتلتيكو مدريد.", "الهداف التاريخي لمنتخب إسبانيا.", "فاز بيورو 2008 ومونديال 2010.", "سجل هدفين في نهائيات كبرى."], "إسبانيا"],
+["فرناندو توريس", ["مهاجم إسباني لقبه «النينيو» (الطفل).", "تألق مع أتلتيكو مدريد وليفربول وتشيلسي.", "سجل هدف الفوز لإسبانيا في نهائي يورو 2008.", "فاز بدوري الأبطال 2012 مع تشيلسي.", "فاز بمونديال 2010."], "إسبانيا"],
+["بيدري", ["لاعب وسط إسباني شاب.", "انضم إلى برشلونة من لاس بالماس.", "فاز بجائزة الفتى الذهبي 2021.", "فاز مع إسبانيا بيورو 2024.", "يُشبه كثيراً بأسلوب إنييستا."], "إسبانيا"]
+]
+};
+const SUPABASE_URL="https://zsixhtttglujkyueomuw.supabase.co";
+const SUPABASE_KEY="sb_publishable_2EVAkkDxgx36wXp-BXL-OA_Oz9njO4l";
+const TABLE="footiq_profiles";
+const GUEST_KEY="footiq-modes-v1";
+const PENDING_KEY="footiq-pending-profile-v1";
+const defaults={name:"لاعب FOOTIQ",coins:0,xp:0,correct:0,played:0};
+let sb=null;
+try{if(window.supabase&&window.supabase.createClient){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}}catch(e){sb=null}
+let authUser=null,profileUsername="",syncStatus="offline";
+let data={...defaults};
+try{data={...defaults,...JSON.parse(localStorage.getItem(GUEST_KEY)||"{}")}}catch(e){data={...defaults}}
+let mode="",items=[],idx=0,score=0,answered=false,hints=0,seconds=0,tick=null,roundReward=0,usedLifeline=false;
+const $=id=>document.getElementById(id);
+function normAr(s){return (s||"").toLowerCase().replace(/[\u064b-\u065f\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\-_.]+/g," ").replace(/\s+/g," ").trim()}
+function getRankTitle(lv){if(lv<=1)return"مبتدئ";if(lv===2)return"لاعب صاعد";if(lv===3)return"محترف";if(lv===4)return"نجم";return"أسطورة FOOTIQ"}
+function setSyncBadge(text,color){if($("syncBadge")){$("syncBadge").textContent=text;$("syncBadge").style.color=color||"var(--green)"}}
+async function syncProfileToCloud(){
+ if(!sb||!authUser)return;
+ setSyncBadge("⏳ جارٍ المزامنة مع السحابة...","var(--gold2)");
+ const payload={display_name:data.name,coins:data.coins,xp:data.xp,correct:data.correct,played:data.played,updated_at:new Date().toISOString()};
+ const {error}=await sb.from(TABLE).update(payload).eq("id",authUser.id);
+ if(error){
+  syncStatus="error";
+  setSyncBadge("⚠️ تعذرت المزامنة حالياً","var(--red)");
+ }else{
+  syncStatus="synced";
+  setSyncBadge("☁️ متزامن سحابياً","var(--green)");
+ }
+}
+function save(){
+ if(authUser&&sb){
+  syncProfileToCloud();
+ }else{
+  localStorage.setItem(GUEST_KEY,JSON.stringify({name:data.name,coins:data.coins,xp:data.xp,correct:data.correct,played:data.played}));
+ }
+ renderStats();
+}
+function renderStats(){
+ let level=Math.floor(data.xp/1000)+1,part=data.xp%1000;
+ $("playerName").textContent=data.name;
+ $("level").textContent=level;
+ if($("rankTitle"))$("rankTitle").textContent=getRankTitle(level);
+ if($("accountTag"))$("accountTag").textContent=authUser?("☁️ @"+(profileUsername||"player")):"وضع الضيف (محلي)";
+ if($("accountBtn"))$("accountBtn").textContent=authUser?("☁️ "+data.name):"تسجيل / حساب";
+ $("xptext").textContent=part.toLocaleString("en-US")+" / 1,000 XP";
+ $("xpbar").style.width=(part/10)+"%";
+ $("coinsTop").textContent=data.coins.toLocaleString("en-US");
+ $("coinsStat").textContent=data.coins.toLocaleString("en-US");
+ $("xpStat").textContent=data.xp.toLocaleString("en-US");
+ $("correctTotal").textContent=data.correct;
+ $("playedStat").textContent=data.played;
+ const totalBank=BANK.knowledge.length+BANK.expertKnowledge.length+BANK.expertKnowledgeMega.length+BANK.expertKnowledgeUltra.length+BANK.records.length+BANK.expertRecords.length+BANK.expertRecordsMega.length+BANK.expertRecordsUltra.length+BANK.truefalse.length+BANK.expertTrueFalse.length+BANK.expertTrueFalseMega.length+BANK.expertTrueFalseUltra.length+BANK.player.length+BANK.expertPlayers.length+BANK.expertPlayersMega.length+BANK.expertPlayersUltra.length;
+ if($("bankTotalLabel"))$("bankTotalLabel").textContent=totalBank+" سؤال وتحدٍّ بدون تكرار: تاريخ، تكتيك، قوانين، بطولات ونجوم";
+ if(authUser&&$("profName")){
+  $("profName").textContent=data.name;
+  $("profUser").textContent="@"+(profileUsername||"player");
+  if($("profEmail"))$("profEmail").textContent=authUser.email||"";
+  $("profLevel").textContent="المستوى "+level+" · "+getRankTitle(level);
+  $("profCoins").textContent=data.coins.toLocaleString("en-US");
+  $("profXp").textContent=data.xp.toLocaleString("en-US");
+  $("profCorrect").textContent=data.correct;
+  $("profPlayed").textContent=data.played;
+ }
+}
+async function ensureCloudProfile(user,fallbackUsername,fallbackName){
+ if(!sb||!user)return null;
+ let {data:row,error}=await sb.from(TABLE).select("*").eq("id",user.id).maybeSingle();
+ if(error)throw error;
+ if(!row){
+  let pending={};
+  try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||"{}")||{}}catch(e){}
+  const baseUser=(fallbackUsername||pending.username||user.email.split("@")[0]||"player").toLowerCase().replace(/[^a-z0-9_]/g,"");
+  const safeUser=(baseUser.length>=3?baseUser:"player_"+user.id.slice(0,6)).slice(0,22);
+  const safeName=(fallbackName||pending.display_name||safeUser).slice(0,22);
+  // Strict zero-start row enforced both here and in Supabase RLS policy
+  let ins=await sb.from(TABLE).insert({id:user.id,username:safeUser,display_name:safeName,coins:0,xp:0,correct:0,played:0}).select().single();
+  if(ins.error&&String(ins.error.message||"").toLowerCase().includes("duplicate")){
+   const retryUser=(safeUser.slice(0,15)+"_"+user.id.slice(0,4));
+   ins=await sb.from(TABLE).insert({id:user.id,username:retryUser,display_name:safeName,coins:0,xp:0,correct:0,played:0}).select().single();
+  }
+  if(ins.error)throw ins.error;
+  row=ins.data;
+  localStorage.removeItem(PENDING_KEY);
+ }
+ authUser=user;
+ profileUsername=row.username||"";
+ data={name:row.display_name||row.username||"لاعب FOOTIQ",coins:Number(row.coins)||0,xp:Number(row.xp)||0,correct:Number(row.correct)||0,played:Number(row.played)||0};
+ setSyncBadge("☁️ متزامن سحابياً","var(--green)");
+ renderStats();
+ return row;
+}
+async function pullFromCloud(){
+ if(!sb||!authUser)return;
+ setSyncBadge("⏳ جارٍ التحديث...","var(--gold2)");
+ try{
+  await ensureCloudProfile(authUser);
+  toast("تم تحديث البيانات من السحابة");
+ }catch(e){
+  setSyncBadge("⚠️ تعذر التحديث من السحابة","var(--red)");
+  toast("تعذر الاتصال بالسحابة حالياً");
+ }
+}
+function openAuthModal(){
+ $("regMsg").textContent="";$("logMsg").textContent="";
+ if(authUser){
+  $("authGuestView").style.display="none";
+  $("authProfileView").style.display="block";
+  $("authModalTitle").textContent="ملفي السحابي";
+ }else{
+  $("authGuestView").style.display="block";
+  $("authProfileView").style.display="none";
+  $("authModalTitle").textContent="حساب FOOTIQ X السحابي";
+  switchAuthTab("register");
+ }
+ renderStats();
+ $("authModal").classList.add("open");
+}
+function closeAuthModal(){$("authModal").classList.remove("open")}
+function switchAuthTab(tab){
+ const isReg=tab==="register";
+ $("tabRegister").classList.toggle("active",isReg);
+ $("tabLogin").classList.toggle("active",!isReg);
+ $("registerForm").style.display=isReg?"block":"none";
+ $("loginForm").style.display=isReg?"none":"block";
+ $("regMsg").textContent="";$("logMsg").textContent="";
+}
+async function createAccount(){
+ const msg=$("regMsg");msg.className="auth-msg";
+ if(!sb){msg.textContent="تعذر تحميل اتصال Supabase. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.";return}
+ const email=($("regEmail").value||"").trim().toLowerCase();
+ const username=($("regUser").value||"").trim().toLowerCase();
+ const displayName=($("regName").value||"").trim().slice(0,22)||username;
+ const pass=($("regPass").value||"").trim();
+ if(!email||!email.includes("@")){msg.textContent="أدخل بريداً إلكترونياً صحيحاً.";return}
+ if(!username||username.length<3){msg.textContent="اسم المستخدم يجب أن يكون 3 أحرف على الأقل.";return}
+ if(/\s/.test(username)){msg.textContent="اسم المستخدم يجب ألا يحتوي على مسافات.";return}
+ if(pass.length<6){msg.textContent="كلمة المرور يجب أن تكون 6 أحرف على الأقل.";return}
+ const btn=$("regSubmitBtn");btn.disabled=true;btn.textContent="جارٍ إنشاء الحساب...";
+ try{
+  localStorage.setItem(PENDING_KEY,JSON.stringify({username,display_name:displayName}));
+  const {data:res,error}=await sb.auth.signUp({email,password:pass,options:{data:{username,display_name:displayName}}});
+  if(error){msg.textContent=error.message||"تعذر إنشاء الحساب.";return}
+  if(res.session&&res.user){
+   await ensureCloudProfile(res.user,username,displayName);
+   $("regEmail").value="";$("regUser").value="";$("regName").value="";$("regPass").value="";
+   closeAuthModal();
+   toast("تم إنشاء حسابك السحابي! تبدأ بـ 0 عملة و0 XP و0 نقاط.");
+  }else{
+   msg.className="auth-msg ok";
+   msg.textContent="تم إنشاء الحساب! افحص بريدك لتفعيل الرابط ثم سجّل الدخول.";
+  }
+ }catch(e){
+  msg.textContent=(e&&e.message)||"حدث خطأ أثناء إنشاء الحساب.";
+ }finally{
+  btn.disabled=false;btn.textContent="إنشاء حساب سحابي والبدء من الصفر";
+ }
+}
+async function loginAccount(){
+ const msg=$("logMsg");msg.className="auth-msg";
+ if(!sb){msg.textContent="تعذر تحميل اتصال Supabase. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.";return}
+ const email=($("logEmail").value||"").trim().toLowerCase();
+ const pass=($("logPass").value||"").trim();
+ if(!email||!pass){msg.textContent="أدخل البريد الإلكتروني وكلمة المرور.";return}
+ const btn=$("logSubmitBtn");btn.disabled=true;btn.textContent="جارٍ تسجيل الدخول...";
+ try{
+  const {data:res,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){msg.textContent=error.message||"بيانات الدخول غير صحيحة.";return}
+  await ensureCloudProfile(res.user);
+  $("logEmail").value="";$("logPass").value="";
+  closeAuthModal();
+  toast("أهلاً بعودتك، "+data.name+"!");
+ }catch(e){
+  msg.textContent=(e&&e.message)||"تعذر تسجيل الدخول.";
+ }finally{
+  btn.disabled=false;btn.textContent="دخول إلى الحساب السحابي";
+ }
+}
+async function logoutAccount(){
+ if(!confirm("تسجيل الخروج والعودة إلى وضع الضيف؟"))return;
+ try{if(sb)await sb.auth.signOut()}catch(e){}
+ authUser=null;profileUsername="";
+ try{data={...defaults,...JSON.parse(localStorage.getItem(GUEST_KEY)||"{}")}}catch(e){data={...defaults}}
+ renderStats();closeAuthModal();toast("تم تسجيل الخروج");
+}
+async function editName(){let n=prompt("الاسم الظاهر:",data.name);if(n&&n.trim()){data.name=n.trim().slice(0,22);save();toast("تم تحديث الاسم")}}
+function resetLocal(){const label=authUser?"تصفير موارد ونقاط وخبرة حسابك السحابي إلى الصفر؟":"إعادة ضبط العملات والخبرة والإحصائيات على هذا الجهاز إلى الصفر؟";if(confirm(label)){data={...data,coins:0,xp:0,correct:0,played:0};save();toast("تم التصفير إلى 0")}}
+async function initCloudSession(){
+ if(!sb)return;
+ try{
+  const {data:s}=await sb.auth.getSession();
+  if(s&&s.session&&s.session.user){
+   await ensureCloudProfile(s.session.user);
+  }
+ }catch(e){console.warn("Supabase init skipped:",e)}
+}
+initCloudSession();
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
+function goHome(){clearInterval(tick);show("home")}
+function coming(n){toast(n+" سيكون في مرحلة التطوير التالية")}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function startMode(m){mode=m;idx=0;score=0;hints=0;answered=false;usedLifeline=false;clearInterval(tick);
+ const kPool=[...BANK.knowledge,...BANK.expertKnowledge,...BANK.expertKnowledgeMega,...BANK.expertKnowledgeUltra];
+ const rPool=[...BANK.records,...BANK.expertRecords,...BANK.expertRecordsMega,...BANK.expertRecordsUltra];
+ const tPool=[...BANK.truefalse,...BANK.expertTrueFalse,...BANK.expertTrueFalseMega,...BANK.expertTrueFalseUltra];
+ const pPool=[...BANK.player,...BANK.expertPlayers,...BANK.expertPlayersMega,...BANK.expertPlayersUltra];
+ if(m==="player"){items=shuffle(pPool).slice(0,10)}else if(m==="truefalse"){items=shuffle(tPool).slice(0,10)}else if(m==="records"){items=shuffle(rPool).slice(0,10)}else if(m==="speed"){items=shuffle([...kPool,...rPool]).slice(0,10)}else{items=shuffle(kPool).slice(0,10)}
+ const names={knowledge:"اختبار المعرفة",player:"من اللاعب؟",truefalse:"صح أم خطأ",records:"أرقام وحقائق",speed:"تحدي السرعة"};$("modeTitle").textContent=names[m];$("hint").textContent="";show("game");renderQuestion();
+ if(m==="speed"){seconds=45;$("counter").textContent="⏱ 45 ثانية";tick=setInterval(()=>{seconds--;$("counter").textContent="⏱ "+seconds+" ثانية";if(seconds<=0){clearInterval(tick);finish()}},1000)}
+}
+function renderQuestion(){answered=false;usedLifeline=false;$("feedback").textContent="";$("feedback").className="feedback";$("hint").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=idx===items.length-1?"إنهاء التحدي":"السؤال التالي";$("trackbar").style.width=(idx/items.length*100)+"%";
+ if(mode==="player"){let q=items[idx];$("category").textContent="خمّن هوية اللاعب · التلميح "+(hints+1)+" من 5";$("question").textContent="من هو اللاعب؟";$("answers").innerHTML="";q[1].slice(0,hints+1).forEach((clue,i)=>{let d=document.createElement("div");d.className="answer";d.style.cursor="default";d.textContent=(i+1)+". "+clue;$("answers").appendChild(d)});let inp=document.createElement("input");inp.id="playerGuess";inp.placeholder="اكتب اسم اللاعب...";inp.style.cssText="grid-column:1/-1;padding:13px;border-radius:9px;border:1px solid #ffffff22;background:#0a111b;color:white;font:inherit";inp.onkeydown=e=>{if(e.key==="Enter")checkPlayer()};$("answers").appendChild(inp);let b=document.createElement("button");b.className="answer";b.textContent="تأكيد الإجابة";b.style.textAlign="center";b.onclick=checkPlayer;$("answers").appendChild(b);$("hintBtn").style.display="";$("hintBtn").disabled=hints>=4;$("hintBtn").textContent="💡 تلميح إضافي";$("counter").textContent=(idx+1)+" / "+items.length;inp.focus();return}
+ let q=items[idx];$("category").textContent=mode==="truefalse"?"عبارة كروية":mode==="records"?"أرقام وإنجازات":mode==="speed"?"السرعة مطلوبة":"معلومات كروية";$("counter").textContent=mode==="speed"?"⏱ "+seconds+" ثانية":(idx+1)+" / "+items.length;$("question").textContent=q[0];$("answers").innerHTML="";
+ let opts=mode==="truefalse"?["صح","خطأ"]:q[1];opts.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});
+ if(mode==="truefalse"){$("hintBtn").style.display="none"}else{$("hintBtn").style.display="";$("hintBtn").disabled=false;$("hintBtn").textContent="✂️ حذف إجابتين"}
+}
+function choose(i,btn){if(answered)return;answered=true;let q=items[idx],correct=mode==="truefalse"?(q[1]===true?0:1):q[2];[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add("correct")});$("hintBtn").disabled=true;if(i===correct){score++;data.correct++;$("feedback").textContent="إجابة صحيحة! "+(q[mode==="truefalse"?2:3]||"");$("feedback").className="feedback good"}else{$("feedback").textContent="ليست الإجابة الصحيحة. "+(q[mode==="truefalse"?2:3]||"");$("feedback").className="feedback bad";btn.classList.add("wrong")}$("nextBtn").disabled=false;save()}
+function checkPlayer(){if(answered)return;let raw=$("playerGuess").value,guess=normAr(raw),answer=normAr(items[idx][0]);if(!guess){toast("اكتب اسم اللاعب أولاً");return}answered=true;
+ const answerTokens=answer.split(" ").filter(t=>t.length>=4);
+ const ok=guess===answer||(guess.length>=4&&(answerTokens.includes(guess)||answer.startsWith(guess)||answer.endsWith(guess)));
+ if(ok){score++;data.correct++;$("feedback").textContent="أحسنت! اللاعب هو "+items[idx][0]+" · "+items[idx][2];$("feedback").className="feedback good"}else{$("feedback").textContent="الإجابة: "+items[idx][0]+" · "+items[idx][2];$("feedback").className="feedback bad"}$("playerGuess").disabled=true;$("hintBtn").disabled=true;$("nextBtn").disabled=false;save()}
+function showHint(){if(answered)return;if(mode==="player"){if(hints<4){hints++;renderQuestion()}else toast("استخدمت كل التلميحات");return}
+ if(mode==="truefalse")return;
+ if(usedLifeline){toast("استخدمت مساعدة حذف إجابتين لهذا السؤال");return}
+ usedLifeline=true;let q=items[idx],correct=q[2],buttons=[...$("answers").children];
+ let wrongIdx=shuffle(buttons.map((_,i)=>i).filter(i=>i!==correct)).slice(0,2);
+ wrongIdx.forEach(i=>{buttons[i].disabled=true;buttons[i].style.opacity="0.32";buttons[i].style.textDecoration="line-through"});
+ $("hintBtn").disabled=true;$("hint").textContent="✂️ تم حذف إجابتين خاطئتين.";}
+function nextQuestion(){if(!answered)return;if(idx>=items.length-1){finish();return}idx++;hints=0;renderQuestion()}
+function finish(){clearInterval(tick);let reward=score*35+(mode==="speed"?Math.max(0,seconds):0);data.coins+=reward;data.xp+=score*50;data.played++;save();$("resultText").innerHTML="أجبت بشكل صحيح عن <strong>"+score+" من "+items.length+"</strong> أسئلة. استمر بالتدريب لتحسن نتيجتك."; $("rewardText").textContent=reward+" عملة";show("result")}
+renderStats();
+
+// -------------------- SHOP, COSMETICS & PROFILE --------------------
+const COSMETICS_KEY = "footiq-cosmetics-v1";
+const CATALOG = [
+  // Default avatar
+  {id:"av_ball", cat:"avatar", name:"الكرة الكلاسيكية", desc:"الشخصية الافتراضية", ico:"⚽", price:0, bg:"#0c1420"},
+
+  // Most Famous Players (Player Cards)
+  {id:"pl_messi", cat:"avatar", name:"ليونيل ميسي", desc:"الأرجنتين · أسطورة 8 كرات ذهبية", ovr:99, pos:"RW", flag:"🇦🇷", tier:"gold", tag:"MESSI", price:950},
+  {id:"pl_cr7", cat:"avatar", name:"كريستيانو رونالدو", desc:"البرتغال · الهداف التاريخي للأبطال", ovr:99, pos:"ST", flag:"🇵🇹", tier:"gold", tag:"RONALDO", price:950},
+  {id:"pl_pele", cat:"avatar", name:"بيليه", desc:"البرازيل · 3 ألقاب كأس عالم", ovr:98, pos:"ST", flag:"🇧🇷", tier:"icon", tag:"PELÉ", price:900},
+  {id:"pl_maradona", cat:"avatar", name:"دييغو مارادونا", desc:"الأرجنتين · بطل مونديال 1986", ovr:98, pos:"CAM", flag:"🇦🇷", tier:"icon", tag:"MARADONA", price:900},
+  {id:"pl_zidane", cat:"avatar", name:"زين الدين زيدان", desc:"فرنسا · المايسترو وبطل 1998", ovr:97, pos:"CAM", flag:"🇫🇷", tier:"icon", tag:"ZIDANE", price:800},
+  {id:"pl_r9", cat:"avatar", name:"رونالدو نازاريو", desc:"البرازيل · الظاهرة", ovr:97, pos:"ST", flag:"🇧🇷", tier:"icon", tag:"RONALDO R9", price:800},
+  {id:"pl_mbappe", cat:"avatar", name:"كيليان مبابي", desc:"فرنسا · صاروخ باريس ومدريد", ovr:95, pos:"ST", flag:"🇫🇷", tier:"ucl", tag:"MBAPPÉ", price:650},
+  {id:"pl_salah", cat:"avatar", name:"محمد صلاح", desc:"مصر · الملك المصري", ovr:94, pos:"RW", flag:"🇪🇬", tier:"ucl", tag:"SALAH", price:600},
+  {id:"pl_haaland", cat:"avatar", name:"إيرلينغ هالاند", desc:"النرويج · ماكينة الأهداف", ovr:94, pos:"ST", flag:"🇳🇴", tier:"ucl", tag:"HAALAND", price:600},
+  {id:"pl_vini", cat:"avatar", name:"فينيسيوس جونيور", desc:"البرازيل · نجم نهائيات الأبطال", ovr:93, pos:"LW", flag:"🇧🇷", tier:"ucl", tag:"VINI JR", price:550},
+  {id:"pl_modric", cat:"avatar", name:"لوكا مودريتش", desc:"كرواتيا · كرة ذهبية 2018", ovr:93, pos:"CM", flag:"🇭🇷", tier:"gold", tag:"MODRIĆ", price:500},
+  {id:"pl_bellingham", cat:"avatar", name:"جود بيلينغهام", desc:"إنجلترا · وسط ريال مدريد", ovr:92, pos:"CM", flag:"🏴", tier:"ucl", tag:"BELLINGHAM", price:480},
+  {id:"pl_mahrez", cat:"avatar", name:"رياض محرز", desc:"الجزائر · بطل البريميرليغ والأبطال", ovr:91, pos:"RW", flag:"🇩🇿", tier:"gold", tag:"MAHREZ", price:420},
+  {id:"pl_hakimi", cat:"avatar", name:"أشرف حكيمي", desc:"المغرب · أسد الأطلس السريع", ovr:91, pos:"RB", flag:"🇲🇦", tier:"ucl", tag:"HAKIMI", price:420},
+  {id:"pl_yamal", cat:"avatar", name:"لامين يامال", desc:"إسبانيا · موهبة يورو 2024", ovr:90, pos:"RW", flag:"🇪🇸", tier:"ucl", tag:"LAMINE", price:380},
+  {id:"pl_salem", cat:"avatar", name:"سالم الدوسري", desc:"السعودية · نجم الهلال والمنتخب", ovr:89, pos:"LW", flag:"🇸🇦", tier:"gold", tag:"SALEM", price:320},
+
+  // Club Crests (crisp custom SVG shields with authentic club colors & initials)
+  {id:"em_none", cat:"emblem", name:"بدون شعار", desc:"مظهر نظيف وبسيط", ico:"—", price:0, color:"#334155"},
+  {id:"em_ucl", cat:"emblem", name:"دوري أبطال أوروبا", desc:"درع ذات الأذنين والنجوم", mono:"★", price:500, c1:"#0f2557", c2:"#1d4ed8", accent:"#f2d99a", stroke:"#93c5fd"},
+  {id:"em_rma", cat:"emblem", name:"ريال مدريد", desc:"النادي الملكي · إسبانيا", mono:"RMA", price:350, c1:"#f8fafc", c2:"#e2e8f0", accent:"#b45309", stroke:"#d9b56b"},
+  {id:"em_fcb", cat:"emblem", name:"برشلونة", desc:"البلوغرانا · إسبانيا", mono:"FCB", price:350, c1:"#1e3a8a", c2:"#991b1b", accent:"#facc15", stroke:"#eab308"},
+  {id:"em_lfc", cat:"emblem", name:"ليفربول", desc:"الريدز · إنجلترا", mono:"LFC", price:320, c1:"#b91c1c", c2:"#7f1d1d", accent:"#fef08a", stroke:"#f87171"},
+  {id:"em_mci", cat:"emblem", name:"مانشستر سيتي", desc:"السيتيزنز · إنجلترا", mono:"MCI", price:320, c1:"#38bdf8", c2:"#0284c7", accent:"#ffffff", stroke:"#bae6fd"},
+  {id:"em_mun", cat:"emblem", name:"مانشستر يونايتد", desc:"الشياطين الحمر · إنجلترا", mono:"MUN", price:300, c1:"#dc2626", c2:"#111827", accent:"#facc15", stroke:"#f87171"},
+  {id:"em_ars", cat:"emblem", name:"أرسنال", desc:"المدفعجية · إنجلترا", mono:"ARS", price:280, c1:"#dc2626", c2:"#991b1b", accent:"#fde047", stroke:"#fef08a"},
+  {id:"em_cfc", cat:"emblem", name:"تشيلسي", desc:"البلوز · إنجلترا", mono:"CFC", price:280, c1:"#1d4ed8", c2:"#1e3a8a", accent:"#ffffff", stroke:"#93c5fd"},
+  {id:"em_bay", cat:"emblem", name:"بايرن ميونخ", desc:"البافاري · ألمانيا", mono:"FCB", price:320, c1:"#dc2626", c2:"#1d4ed8", accent:"#ffffff", stroke:"#f87171"},
+  {id:"em_bvb", cat:"emblem", name:"بوروسيا دورتموند", desc:"أسود الفيستيفال · ألمانيا", mono:"BVB", price:260, c1:"#facc15", c2:"#eab308", accent:"#111827", stroke:"#111827"},
+  {id:"em_acm", cat:"emblem", name:"إيه سي ميلان", desc:"الروسونيري · إيطاليا", mono:"ACM", price:320, c1:"#b91c1c", c2:"#111827", accent:"#f8fafc", stroke:"#ef4444"},
+  {id:"em_int", cat:"emblem", name:"إنتر ميلان", desc:"النيراتزوري · إيطاليا", mono:"INT", price:300, c1:"#1d4ed8", c2:"#090d16", accent:"#facc15", stroke:"#60a5fa"},
+  {id:"em_juv", cat:"emblem", name:"يوفنتوس", desc:"السيدة العجوز · إيطاليا", mono:"JUV", price:300, c1:"#111827", c2:"#f8fafc", accent:"#111827", stroke:"#cbd5e1"},
+  {id:"em_psg", cat:"emblem", name:"باريس سان جيرمان", desc:"نادي العاصمة · فرنسا", mono:"PSG", price:300, c1:"#0f172a", c2:"#dc2626", accent:"#f8fafc", stroke:"#60a5fa"},
+  {id:"em_hil", cat:"emblem", name:"الهلال السعودي", desc:"الزعيم · السعودية", mono:"HIL", price:320, c1:"#1d4ed8", c2:"#0f2557", accent:"#f8fafc", stroke:"#93c5fd"},
+  {id:"em_ahl", cat:"emblem", name:"الأهلي المصري", desc:"نادي القرن · مصر", mono:"AHL", price:320, c1:"#b91c1c", c2:"#7f1d1d", accent:"#facc15", stroke:"#fde047"},
+  {id:"em_wac", cat:"emblem", name:"الوداد المغربي", desc:"وداد الأمة · المغرب", mono:"WAC", price:280, c1:"#dc2626", c2:"#991b1b", accent:"#ffffff", stroke:"#fca5a5"},
+
+  // Profile Frames (including Champions League Frame)
+  {id:"fr_none", cat:"frame", name:"إطار قياسي", desc:"بدون تأثير إضافي", ico:"◻️", price:0, cls:"frame-none"},
+  {id:"fr_bronze", cat:"frame", name:"الإطار البرونزي", desc:"بداية طريق النجوم", ico:"🥉", price:120, cls:"frame-bronze"},
+  {id:"fr_silver", cat:"frame", name:"الإطار الفضي", desc:"لمعان فضي أنيق", ico:"🥈", price:240, cls:"frame-silver"},
+  {id:"fr_gold", cat:"frame", name:"الإطار الذهبي الملكي", desc:"إضاءة ذهبية فاخرة", ico:"🥇", price:450, cls:"frame-gold"},
+  {id:"fr_ucl", cat:"frame", name:"إطار ليلة الأبطال", desc:"توهج أزرق وذهبي خاص بدوري الأبطال", ico:"🏆", price:600, cls:"frame-ucl"},
+  {id:"fr_neon", cat:"frame", name:"نيون الأبطال", desc:"توهج أزرق عصري", ico:"💎", price:550, cls:"frame-neon"},
+  {id:"fr_fire", cat:"frame", name:"الإطار الناري", desc:"لهب المنافسات الكبرى", ico:"🔥", price:700, cls:"frame-fire"},
+  {id:"fr_royal", cat:"frame", name:"إطار الأساطير", desc:"توهج بنفسجي نادر", ico:"✨", price:950, cls:"frame-royal"},
+
+  // Profile Titles
+  {id:"ti_none", cat:"title", name:"بدون لقب", desc:"عرض اسمك فقط", ico:"🏷️", price:0, text:""},
+  {id:"ti_tactic", cat:"title", name:"خبير التكتيك", desc:"يظهر تحت اسمك", ico:"📋", price:150, text:"خبير التكتيك"},
+  {id:"ti_mondial", cat:"title", name:"موسوعة المونديال", desc:"يظهر تحت اسمك", ico:"🌍", price:260, text:"موسوعة المونديال"},
+  {id:"ti_ucl", cat:"title", name:"بطل دوري الأبطال", desc:"يظهر تحت اسمك", ico:"🏆", price:550, text:"بطل دوري الأبطال"},
+  {id:"ti_records", cat:"title", name:"قناص الأرقام", desc:"يظهر تحت اسمك", ico:"📊", price:320, text:"قناص الأرقام"},
+  {id:"ti_duel", cat:"title", name:"ملك التحديات", desc:"يظهر تحت اسمك", ico:"⚔️", price:480, text:"ملك التحديات"},
+  {id:"ti_legend", cat:"title", name:"أسطورة FOOTIQ", desc:"لقب النخبة الأغلى", ico:"👑", price:850, text:"أسطورة FOOTIQ"}
+];
+
+const DEFAULT_EQUIPPED = {avatar:"av_ball", emblem:"em_none", frame:"fr_none", title:"ti_none"};
+const DEFAULT_OWNED = ["av_ball","em_none","fr_none","ti_none"];
+let owned = [...DEFAULT_OWNED];
+let equipped = {...DEFAULT_EQUIPPED};
+let shopCat = "all";
+let activeChallenge = null; // {id, role:'challenger'|'opponent', opponentName, seed, status}
+
+function loadLocalCosmetics(){
+  try{
+    const key = authUser ? (COSMETICS_KEY+"_"+authUser.id) : COSMETICS_KEY;
+    const raw = JSON.parse(localStorage.getItem(key)||"null");
+    if(raw){
+      owned = Array.isArray(raw.owned) ? Array.from(new Set([...DEFAULT_OWNED,...raw.owned])) : [...DEFAULT_OWNED];
+      equipped = {...DEFAULT_EQUIPPED, ...(raw.equipped||{})};
+    }else{
+      owned = [...DEFAULT_OWNED];
+      equipped = {...DEFAULT_EQUIPPED};
+    }
+  }catch(e){
+    owned = [...DEFAULT_OWNED];
+    equipped = {...DEFAULT_EQUIPPED};
+  }
+}
+function persistCosmetics(){
+  const key = authUser ? (COSMETICS_KEY+"_"+authUser.id) : COSMETICS_KEY;
+  localStorage.setItem(key, JSON.stringify({owned, equipped}));
+  // Best-effort sync to Supabase if optional columns exist
+  if(sb && authUser){
+    sb.from(TABLE).update({inventory:owned, equipped:equipped}).eq("id", authUser.id).then(({error})=>{
+      if(error) console.warn("Optional cosmetics columns not ready on Supabase yet (saved locally):", error.message);
+    });
+  }
+}
+function getItem(id){return CATALOG.find(x=>x.id===id)||CATALOG[0]}
+function shieldSVG(em, size=54){
+  if(!em || em.id==="em_none") return "";
+  const gid = "g_" + em.id;
+  const h = Math.round(size * 1.1);
+  const fSize = (em.mono||"").length >= 3 ? Math.round(size*0.24) : Math.round(size*0.36);
+  return `<svg width="${size}" height="${h}" viewBox="0 0 60 66" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${em.c1}"/><stop offset="100%" stop-color="${em.c2}"/></linearGradient></defs>
+    <path d="M30 3 L54 12 V32 C54 48 43 58 30 63 C17 58 6 48 6 32 V12 Z" fill="url(#${gid})" stroke="${em.stroke||'#f2d99a'}" stroke-width="3"/>
+    <path d="M30 9 L48 16 V32 C48 44 39 52 30 56 C21 52 12 44 12 32 V16 Z" fill="none" stroke="${em.accent||'#fff'}" stroke-opacity=".35" stroke-width="1.2"/>
+    <text x="30" y="39" text-anchor="middle" fill="${em.accent||'#fff'}" font-family="Alexandria,sans-serif" font-weight="800" font-size="${fSize}">${em.mono||em.ico||''}</text>
+  </svg>`;
+}
+function playerCardHTML(av, mini=false){
+  if(!av || !av.ovr) return av ? av.ico : "⚽";
+  if(mini){
+    return `<div style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:17px;font-weight:800">${av.ovr}</span><span style="font-size:11px">${av.flag}</span></div>`;
+  }
+  return `<div class="ut-card ${av.tier||'gold'}">
+    <span class="ut-ovr">${av.ovr}</span>
+    <span class="ut-pos">${av.pos}</span>
+    <span class="ut-flag">${av.flag}</span>
+    <span class="ut-tag">${av.tag}</span>
+  </div>`;
+}
+function applyCosmeticsToUI(){
+  const av = getItem(equipped.avatar);
+  const em = getItem(equipped.emblem);
+  const fr = getItem(equipped.frame);
+  const ti = getItem(equipped.title);
+  const applyBox = (boxId, icoId, emId, mini) => {
+    const box = $(boxId); if(!box) return;
+    box.classList.remove("frame-none","frame-bronze","frame-silver","frame-gold","frame-ucl","frame-neon","frame-fire","frame-royal");
+    box.classList.add(fr.cls || "frame-none");
+    if(av.ovr){
+      box.style.background = av.tier==="icon" ? "linear-gradient(155deg,#e2e8f0,#64748b)" : av.tier==="ucl" ? "linear-gradient(155deg,#1e3a8a,#020617)" : "linear-gradient(155deg,#f4d98c,#6d4e15)";
+      box.style.color = av.tier==="ucl" ? "#f8fafc" : "#111827";
+    }else{
+      box.style.background = av.bg || "#0c1420";
+      box.style.color = "var(--white)";
+    }
+    if($(icoId)) $(icoId).innerHTML = playerCardHTML(av, true);
+    const emb = $(emId);
+    if(emb){
+      if(em.id !== "em_none"){
+        emb.style.display = "grid";
+        emb.style.background = "transparent";
+        emb.style.border = "0";
+        emb.style.boxShadow = "none";
+        emb.innerHTML = shieldSVG(em, mini ? 24 : 32);
+      }else{
+        emb.style.display = "none";
+      }
+    }
+  };
+  applyBox("sideAvatar","sideAvatarIco","sideEmblem", true);
+  applyBox("profHeroAvatar","profHeroIco","profHeroEmblem", false);
+  const titleText = ti.text || "";
+  if($("sideTitle")){$("sideTitle").style.display = titleText ? "inline-block":"none"; $("sideTitle").textContent = titleText;}
+  if($("pageProfTitle")){$("pageProfTitle").style.display = titleText ? "inline-block":"none"; $("pageProfTitle").textContent = titleText;}
+  if($("pageProfName")) $("pageProfName").textContent = data.name;
+  if($("pageProfCoins")) $("pageProfCoins").textContent = "🪙 " + data.coins.toLocaleString("en-US");
+  if($("pageProfUser")) $("pageProfUser").textContent = authUser ? ("☁️ @" + (profileUsername||"player")) : "وضع الضيف (محلي)";
+  const lv = Math.floor(data.xp/1000)+1;
+  if($("pgLevel")) $("pgLevel").textContent = lv;
+  if($("pgRank")) $("pgRank").textContent = getRankTitle(lv);
+  if($("pgXp")) $("pgXp").textContent = data.xp.toLocaleString("en-US");
+  if($("pgCorrect")) $("pgCorrect").textContent = data.correct;
+  if($("pgPlayed")) $("pgPlayed").textContent = data.played;
+}
+function openProfilePage(tab="profile"){
+  clearInterval(tick);
+  activeChallenge = null;
+  applyCosmeticsToUI();
+  show("profileScreen");
+  switchProfileTab(tab);
+}
+function switchProfileTab(tab){
+  const tabs = ["profile","shop","search","challenges"];
+  tabs.forEach(t=>{
+    const cap = t.charAt(0).toUpperCase()+t.slice(1);
+    if($("st"+cap)) $("st"+cap).classList.toggle("active", t===tab);
+    if($("pane"+cap)) $("pane"+cap).style.display = (t===tab) ? "block" : "none";
+  });
+  applyCosmeticsToUI();
+  if(tab==="profile") renderInventory();
+  if(tab==="shop") renderShop();
+  if(tab==="challenges") loadChallenges();
+}
+function filterShop(cat, btn){
+  shopCat = cat;
+  document.querySelectorAll("#paneShop .pill-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  renderShop();
+}
+function renderShopCard(item, forInventory=false){
+  const isOwned = owned.includes(item.id);
+  const isEquipped = equipped[item.cat] === item.id;
+  let visualHtml = "";
+  if(item.cat === "avatar" && item.ovr){
+    visualHtml = playerCardHTML(item, false);
+  }else if(item.cat === "emblem" && item.id !== "em_none"){
+    visualHtml = `<div class="club-shield">${shieldSVG(item, 52)}</div>`;
+  }else{
+    const frameCls = item.cat==="frame" ? (item.cls||"") : "";
+    const bgStyle = item.bg ? `background:${item.bg}` : "";
+    visualHtml = `<div class="shop-icon ${frameCls}" style="${bgStyle}">${item.ico||"⚽"}</div>`;
+  }
+  let btnHtml = "";
+  if(isEquipped){
+    btnHtml = `<button class="btn" disabled style="width:100%;color:var(--green);border-color:var(--green)">✓ مجهّز</button>`;
+  }else if(isOwned){
+    btnHtml = `<button class="btn" style="width:100%" onclick="equipItem('${item.id}')">تجهيز</button>`;
+  }else{
+    btnHtml = `<button class="btn gold" style="width:100%" onclick="buyItem('${item.id}')">شراء · 🪙 ${item.price}</button>`;
+  }
+  return `<div class="shop-card ${isEquipped?'equipped':''}">
+    <div>
+      ${visualHtml}
+      <b style="margin-top:8px">${item.name}</b>
+      <small>${item.desc}</small>
+    </div>
+    <div>
+      ${!isOwned && !forInventory ? `<div class="price-tag" style="margin-bottom:6px">🪙 ${item.price}</div>` : ``}
+      ${btnHtml}
+    </div>
+  </div>`;
+}
+function renderShop(){
+  const list = shopCat==="all" ? CATALOG : CATALOG.filter(i=>i.cat===shopCat);
+  $("shopGrid").innerHTML = list.map(i=>renderShopCard(i,false)).join("");
+}
+function renderInventory(){
+  const list = CATALOG.filter(i=>owned.includes(i.id));
+  $("inventoryGrid").innerHTML = list.map(i=>renderShopCard(i,true)).join("");
+}
+function buyItem(id){
+  const item = getItem(id);
+  if(owned.includes(id)) return equipItem(id);
+  if(data.coins < item.price){
+    toast("عملاتك لا تكفي! العب جولات أكثر لجمع العملات.");
+    return;
+  }
+  data.coins -= item.price;
+  owned.push(id);
+  equipped[item.cat] = id;
+  save();
+  persistCosmetics();
+  applyCosmeticsToUI();
+  renderShop();
+  toast("مبروك! تم شراء وتجهيز «" + item.name + "»");
+}
+function equipItem(id){
+  const item = getItem(id);
+  if(!owned.includes(id)) return;
+  equipped[item.cat] = id;
+  persistCosmetics();
+  applyCosmeticsToUI();
+  renderShop();
+  renderInventory();
+  toast("تم تجهيز «" + item.name + "»");
+}
+
+// -------------------- PLAYER SEARCH & CHALLENGES --------------------
+function seededShuffle(arr, seedStr){
+  let h = 2166136261 >>> 0;
+  for(let i=0;i<seedStr.length;i++){h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0;}
+  const rand = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let b = [...arr];
+  for(let i=b.length-1;i>0;i--){ let j = Math.floor(rand()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; }
+  return b;
+}
+async function searchPlayers(){
+  const q = ($("searchPlayerInput").value||"").trim().replace(/^@/, "");
+  const out = $("searchResults"), status = $("searchStatus");
+  out.innerHTML = "";
+  if(!sb || !authUser){
+    status.textContent = "سجّل الدخول بحسابك السحابي أولاً لتتمكن من البحث عن اللاعبين وتحديهم.";
+    return;
+  }
+  if(!q || q.length < 2){
+    status.textContent = "اكتب حرفين على الأقل للبحث.";
+    return;
+  }
+  status.textContent = "⏳ جارٍ البحث عن اللاعبين...";
+  try{
+    const {data:rows, error} = await sb.from(TABLE)
+      .select("id,username,display_name,xp,correct,played")
+      .or(`username.ilike.%${q}%,display_name.ilike.%${q}%`)
+      .limit(20);
+    if(error) throw error;
+    const filtered = (rows||[]).filter(r=>r.id !== authUser.id);
+    if(!filtered.length){
+      status.textContent = "لم يتم العثور على لاعبين مطابقين (تأكد من تفعيل سياسة البحث في Supabase إذا لزم الأمر).";
+      return;
+    }
+    status.textContent = `تم العثور على ${filtered.length} لاعب:`;
+    out.innerHTML = filtered.map(p=>{
+      const lv = Math.floor((Number(p.xp)||0)/1000)+1;
+      const safeName = (p.display_name||p.username||"لاعب").replace(/[<>&"]/g,"");
+      const safeUser = (p.username||"player").replace(/[<>&"]/g,"");
+      return `<div class="list-card">
+        <div class="list-card-info">
+          <div class="shop-icon" style="width:42px;height:42px;font-size:20px;margin:0">⚽</div>
+          <div>
+            <b>${safeName}</b>
+            <small>@${safeUser} · المستوى ${lv} · ${p.correct||0} إجابة صحيحة</small>
+          </div>
+        </div>
+        <button class="btn gold" onclick="sendChallenge('${p.id}','${safeName}')">⚔️ تحدّي</button>
+      </div>`;
+    }).join("");
+  }catch(e){
+    status.textContent = "تعذر البحث حالياً. تأكد من تشغيل تحديث SQL الخاص بالبحث والتحديات في Supabase.";
+  }
+}
+async function sendChallenge(opponentId, opponentName){
+  if(!sb || !authUser){toast("سجّل الدخول أولاً لإرسال تحدٍ");return}
+  const seed = "ch_" + Date.now() + "_" + Math.random().toString(36).slice(2,7);
+  try{
+    const {data:ch, error} = await sb.from("footiq_challenges").insert({
+      challenger_id: authUser.id,
+      challenger_name: data.name,
+      opponent_id: opponentId,
+      opponent_name: opponentName,
+      seed: seed,
+      status: "pending"
+    }).select().single();
+    if(error) throw error;
+    toast("بدأ التحدي ضد " + opponentName + "! أجب على 10 أسئلة.");
+    startChallengeRound(ch, "challenger");
+  }catch(e){
+    toast("لإنشاء التحديات السحابية شغّل كود SQL الخاص بجدول footiq_challenges في Supabase.");
+  }
+}
+function startChallengeRound(ch, role){
+  activeChallenge = {id: ch.id, role: role, opponentName: role==="challenger"?ch.opponent_name:ch.challenger_name, challengerScore: ch.challenger_score, opponentScore: ch.opponent_score};
+  mode = "knowledge"; idx = 0; score = 0; hints = 0; answered = false; usedLifeline = false; clearInterval(tick);
+  const kPool = [...BANK.knowledge,...BANK.expertKnowledge,...BANK.expertKnowledgeMega,...BANK.expertKnowledgeUltra];
+  items = seededShuffle(kPool, ch.seed || String(ch.id)).slice(0,10);
+  $("modeTitle").textContent = "⚔️ تحدٍ ضد " + activeChallenge.opponentName;
+  $("hint").textContent = "";
+  show("game");
+  renderQuestion();
+}
+async function loadChallenges(){
+  const listEl = $("challengesList"), statusEl = $("challengeStatus");
+  listEl.innerHTML = "";
+  if(!sb || !authUser){
+    statusEl.textContent = "سجّل الدخول بحسابك السحابي لعرض التحديات واستقبالها.";
+    return;
+  }
+  statusEl.textContent = "⏳ جارٍ تحميل التحديات...";
+  try{
+    const {data:rows, error} = await sb.from("footiq_challenges")
+      .select("*")
+      .or(`challenger_id.eq.${authUser.id},opponent_id.eq.${authUser.id}`)
+      .order("created_at", {ascending:false})
+      .limit(20);
+    if(error) throw error;
+    if(!rows || !rows.length){
+      statusEl.textContent = "لا توجد تحديات حتى الآن. افتح تبويب «البحث» وتحدَّ أي لاعب!";
+      return;
+    }
+    statusEl.textContent = "";
+    listEl.innerHTML = rows.map(ch=>{
+      const isChallenger = ch.challenger_id === authUser.id;
+      const other = (isChallenger ? ch.opponent_name : ch.challenger_name) || "لاعب";
+      const myScore = isChallenger ? ch.challenger_score : ch.opponent_score;
+      const opScore = isChallenger ? ch.opponent_score : ch.challenger_score;
+      let badge = "", action = "";
+      if(ch.status === "completed" || (ch.challenger_score!==null && ch.opponent_score!==null)){
+        if(myScore > opScore) badge = `<span class="ch-badge win">فزت ${myScore} - ${opScore}</span>`;
+        else if(myScore < opScore) badge = `<span class="ch-badge lose">خسرت ${myScore} - ${opScore}</span>`;
+        else badge = `<span class="ch-badge wait">تعادل ${myScore} - ${opScore}</span>`;
+      }else if(!isChallenger && ch.opponent_score === null){
+        badge = `<span class="ch-badge wait">تحدٍ وارد</span>`;
+        const safeCh = JSON.stringify({id:ch.id,seed:ch.seed,challenger_name:ch.challenger_name,opponent_name:ch.opponent_name,challenger_score:ch.challenger_score,opponent_score:ch.opponent_score}).replace(/"/g,"&quot;");
+        action = `<button class="btn gold" onclick="startChallengeRound(${safeCh},'opponent')">قبول واللعب</button>`;
+      }else if(isChallenger && ch.challenger_score === null){
+        const safeCh = JSON.stringify({id:ch.id,seed:ch.seed,challenger_name:ch.challenger_name,opponent_name:ch.opponent_name,challenger_score:ch.challenger_score,opponent_score:ch.opponent_score}).replace(/"/g,"&quot;");
+        action = `<button class="btn gold" onclick="startChallengeRound(${safeCh},'challenger')">أكمل جولتك</button>`;
+      }else{
+        badge = `<span class="ch-badge wait">بانتظار ${other} (${myScore??0}/10)</span>`;
+      }
+      return `<div class="list-card">
+        <div class="list-card-info">
+          <div class="shop-icon" style="width:40px;height:40px;font-size:18px;margin:0">⚔️</div>
+          <div>
+            <b>ضد ${other.replace(/[<>&"]/g,"")}</b>
+            <small>${isChallenger ? "تحدٍ مرسل" : "تحدٍ مستلم"}</small>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">${badge}${action}</div>
+      </div>`;
+    }).join("");
+  }catch(e){
+    statusEl.textContent = "لتفعيل التحديات السحابية بين الحسابات، شغّل كود SQL المرفق لإنشاء جدول footiq_challenges في Supabase.";
+  }
+}
+
+// Wrap original finish() to record challenge results & bonus rewards
+const _baseFinish = finish;
+finish = async function(){
+  if(activeChallenge && sb && authUser){
+    clearInterval(tick);
+    const ch = activeChallenge;
+    activeChallenge = null;
+    let reward = score * 35;
+    let note = "";
+    try{
+      const patch = ch.role === "challenger" ? {challenger_score: score} : {opponent_score: score};
+      if(ch.role === "opponent" && ch.challengerScore !== null && ch.challengerScore !== undefined){
+        patch.status = "completed";
+        if(score > ch.challengerScore){ reward += 150; note = " 🏆 فزت بالتحدي وحصلت على +150 عملة إضافية!"; }
+        else if(score === ch.challengerScore){ reward += 50; note = " 🤝 تعادل! +50 عملة."; }
+        else { note = " حاول مرة أخرى في تحدٍ جديد."; }
+      }else{
+        note = " أُرسلت نتيجتك! بانتظار إنهاء خصمك للجولة.";
+      }
+      await sb.from("footiq_challenges").update(patch).eq("id", ch.id);
+    }catch(e){console.warn("Challenge save error:", e)}
+    data.coins += reward; data.xp += score * 50; data.played++; save();
+    $("resultText").innerHTML = "أجبت بشكل صحيح عن <strong>" + score + " من " + items.length + "</strong> أسئلة في التحدي ضد <strong>" + ch.opponentName + "</strong>." + note;
+    $("rewardText").textContent = reward + " عملة";
+    show("result");
+    return;
+  }
+  _baseFinish();
+};
+
+// Hook cosmetics reload into renderStats and ensureCloudProfile
+const _origRenderStats = renderStats;
+renderStats = function(){ _origRenderStats(); applyCosmeticsToUI(); };
+const _origEnsure = ensureCloudProfile;
+ensureCloudProfile = async function(user, fu, fn){
+  const row = await _origEnsure(user, fu, fn);
+  loadLocalCosmetics();
+  if(row && Array.isArray(row.inventory) && row.inventory.length){
+    owned = Array.from(new Set([...DEFAULT_OWNED, ...row.inventory]));
+  }
+  if(row && row.equipped && typeof row.equipped === "object"){
+    equipped = {...DEFAULT_EQUIPPED, ...row.equipped};
+  }
+  applyCosmeticsToUI();
+  return row;
+};
+loadLocalCosmetics();
+applyCosmeticsToUI();
+
+
+// -------------------- CHAMPIONS LEAGUE (UCL) MODE --------------------
+const UCL_STATE_KEY = "footiq-ucl-v1";
+const UCL_STAGES = [
+  {name:"دور الـ 16", opps:["إنتر ميلان","أتلتيكو مدريد","بوروسيا دورتموند","نابولي"], need:3},
+  {name:"ربع النهائي", opps:["أرسنال","تشيلسي","باريس سان جيرمان","برشلونة"], need:3},
+  {name:"نصف النهائي", opps:["بايرن ميونخ","ليفربول","مانشستر سيتي"], need:4},
+  {name:"النهائي 🏆", opps:["ريال مدريد","إيه سي ميلان"], need:4}
+];
+let uclState = {stage:0, titles:0, opps:[]};
+let inUCLMatch = false;
+function loadUCL(){
+  try{
+    const s = JSON.parse(localStorage.getItem(UCL_STATE_KEY)||"null");
+    if(s && typeof s.stage==="number") uclState = s;
+  }catch(e){}
+  if(!Array.isArray(uclState.opps) || uclState.opps.length!==4){
+    uclState.opps = UCL_STAGES.map(st=>st.opps[Math.floor(Math.random()*st.opps.length)]);
+  }
+}
+function saveUCL(){localStorage.setItem(UCL_STATE_KEY, JSON.stringify(uclState))}
+function renderUCL(){
+  loadUCL();
+  $("uclTitlesLabel").textContent = "ألقابك في دوري الأبطال: " + (uclState.titles||0) + " 🏆";
+  $("uclBracket").innerHTML = UCL_STAGES.map((st,i)=>{
+    const cls = i < uclState.stage ? "won" : i === uclState.stage ? "current" : "";
+    const status = i < uclState.stage ? "✓ تأهل" : i === uclState.stage ? ("مطلوب " + st.need + "/5") : "قفل";
+    return `<div class="ucl-stage ${cls}"><b>${st.name}</b><small>${uclState.opps[i]}</small><div style="margin-top:4px;font-size:8px;color:var(--gold2)">${status}</div></div>`;
+  }).join("");
+  const cur = UCL_STAGES[Math.min(uclState.stage, 3)];
+  $("uclNextTitle").textContent = uclState.stage>=4 ? "🏆 مبروك! أنت بطل أوروبا" : ("المباراة القادمة: " + cur.name);
+  $("uclNextOpp").textContent = uclState.stage>=4 ? "يمكنك بدء بطولة جديدة للدفاع عن لقبك." : ("ضد " + uclState.opps[uclState.stage] + " · حقق " + cur.need + " من 5 إجابات للفوز");
+  $("uclPlayBtn").style.display = uclState.stage>=4 ? "none" : "";
+}
+function openUCL(){clearInterval(tick);activeChallenge=null;inUCLMatch=false;renderUCL();show("uclScreen")}
+function resetUCL(){
+  uclState = {stage:0, titles:uclState.titles||0, opps:UCL_STAGES.map(st=>st.opps[Math.floor(Math.random()*st.opps.length)])};
+  saveUCL();renderUCL();toast("بدأت بطولة دوري أبطال أوروبا جديدة!");
+}
+function startUCLMatch(){
+  if(uclState.stage>=4) return resetUCL();
+  inUCLMatch = true; activeChallenge = null;
+  mode = "knowledge"; idx = 0; score = 0; hints = 0; answered = false; usedLifeline = false; clearInterval(tick);
+  const kPool = [...BANK.expertKnowledgeUltra, ...BANK.expertKnowledge, ...BANK.expertKnowledgeMega, ...BANK.records, ...BANK.expertRecords];
+  items = shuffle(kPool).slice(0,5);
+  $("modeTitle").textContent = "🏆 " + UCL_STAGES[uclState.stage].name + " ضد " + uclState.opps[uclState.stage];
+  $("hint").textContent = "";
+  show("game");
+  renderQuestion();
+}
+
+// Wrap finish() to handle UCL match progression
+const _v7Finish = finish;
+finish = async function(){
+  if(inUCLMatch){
+    clearInterval(tick);
+    inUCLMatch = false;
+    const st = UCL_STAGES[uclState.stage];
+    const won = score >= st.need;
+    let reward = score * 35;
+    let extraXp = score * 50;
+    let note = "";
+    if(won){
+      if(uclState.stage === 3){
+        uclState.titles = (uclState.titles||0) + 1;
+        uclState.stage = 4;
+        reward += 300; extraXp += 250;
+        note = " 🎉 مبروك التتويج بلقب دوري أبطال أوروبا! حصلت على مكافأة البطولة (+300 عملة و+250 XP).";
+      }else{
+        uclState.stage++;
+        reward += 75;
+        note = " ✅ فزت وتأهلت إلى " + UCL_STAGES[uclState.stage].name + " (+75 عملة تأهل)!";
+      }
+    }else{
+      note = " ❌ لم تحقق المطلوب (" + st.need + "/5). يمكنك إعادة المحاولة من نفس الدور!";
+    }
+    saveUCL();
+    data.coins += reward; data.xp += extraXp; data.played++; save();
+    $("resultText").innerHTML = "النتيجة في <strong>" + st.name + "</strong>: أجبت عن <strong>" + score + " من 5</strong>." + note;
+    $("rewardText").textContent = reward + " عملة";
+    show("result");
+    return;
+  }
+  return _v7Finish();
+};
+loadUCL();
+
+</script></body></html>

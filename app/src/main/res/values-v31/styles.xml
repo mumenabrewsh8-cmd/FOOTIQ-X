@@ -1,0 +1,8 @@
+<resources>
+    <style name="SplashTheme" parent="AppTheme">
+        <item name="android:windowSplashScreenBackground">#071426</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_footiq</item>
+        <item name="android:windowSplashScreenAnimationDuration">500</item>
+        <item name="android:postSplashScreenTheme">@style/AppTheme</item>
+    </style>
+</resources>
